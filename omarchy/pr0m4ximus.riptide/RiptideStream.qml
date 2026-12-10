@@ -8,7 +8,7 @@ Item {
 
   property string pluginDir: ""
   property bool running: true
-  property int historySize: 90
+  property int historySize: 60
 
   property real down: 0
   property real up: 0
@@ -17,6 +17,10 @@ Item {
   property string iface: ""
   property string downHuman: ""
   property string upHuman: ""
+  property real todayDown: 0
+  property real todayUp: 0
+  property real sessionDown: 0
+  property real sessionUp: 0
   property bool online: false
   property var downHistory: []
   property var upHistory: []
@@ -49,6 +53,10 @@ Item {
     root.up = num(s.upload_bps)
     root.peakDown = num(s.peak_down_bps)
     root.peakUp = num(s.peak_up_bps)
+    root.todayDown = num(s.today_down_bytes)
+    root.todayUp = num(s.today_up_bytes)
+    root.sessionDown = num(s.session_down_bytes)
+    root.sessionUp = num(s.session_up_bytes)
     root.iface = clean(s.interface, 24)
     root.downHuman = clean(s.download_human, 16)
     root.upHuman = clean(s.upload_human, 16)

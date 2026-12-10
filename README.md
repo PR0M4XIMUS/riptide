@@ -35,7 +35,7 @@ a single wave icon that dims when idle and turns urgent when the link is
 down. It runs `riptide --json-stream` as its engine.
 
 - **Hover:** current download and upload rate.
-- **Left click:** popup with a mirrored waveform (download above, upload below), rates and peaks.
+- **Left click:** the TUI hero view as a popup: big pixel-font rates, dotted mirrored waveform, session and daily totals.
 - **Right click:** the full TUI in Omarchy's terminal.
 
 ```bash

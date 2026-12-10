@@ -359,6 +359,8 @@ func runJSONStream(smp *sampler.Sampler, bits bool, refresh time.Duration) {
 	tr := history.NewTracker()
 	tr.RecordBytesFor(s1.Interface, s1.DownBps, s1.UpBps, s1.DownTotal, s1.UpTotal)
 	prevDown, prevUp := s1.DownTotal, s1.UpTotal
+	// Persisted daily totals as of stream start; the stream never writes them.
+	baseDown, baseUp := todayTotals(true)
 	for s := range smp.Out {
 		if s.Err != nil {
 			fmt.Fprintf(os.Stderr, "riptide: transient read error: %v\n", s.Err)
@@ -381,6 +383,10 @@ func runJSONStream(smp *sampler.Sampler, bits bool, refresh time.Duration) {
 			"peak_down_bps":             tr.PeakDown,
 			"peak_up_bps":               tr.PeakUp,
 			"unit_display":              autoUnitExt(math.Max(s.DownBps, s.UpBps), bits),
+			"session_down_bytes":        tr.TodayDown,
+			"session_up_bytes":          tr.TodayUp,
+			"today_down_bytes":          baseDown + tr.TodayDown,
+			"today_up_bytes":            baseUp + tr.TodayUp,
 		}); err != nil {
 			fatalSample(fmt.Errorf("write JSON stream: %w", err))
 		}

@@ -2,12 +2,15 @@ import QtQuick
 import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
+import "Palette.js" as Palette
 
 BarWidget {
   id: root
   moduleName: "pr0m4ximus.riptide"
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
+
+  readonly property string version: "dev"
 
   property bool popupOpen: false
   function close() { popupOpen = false }
@@ -40,8 +43,8 @@ BarWidget {
     opacity: stream.online ? 0.55 + 0.45 * Math.min(1, (stream.down + stream.up) / 262144) : 1
     Behavior on opacity { NumberAnimation { duration: Style.duration(180); easing.type: Easing.OutCubic } }
     tooltipText: stream.online
-      ? strings.t("tooltip").arg(root.rate(stream.down)).arg(root.rate(stream.up))
-      : strings.t("offline")
+      ? strings.t("tooltip", "↓ %1  ↑ %2").arg(root.rate(stream.down)).arg(root.rate(stream.up))
+      : strings.t("offline", "No network data")
     onPressed: function(mouseButton) {
       if (mouseButton === Qt.RightButton) {
         root.popupOpen = false
@@ -58,103 +61,20 @@ BarWidget {
     bar: root.bar
     owner: root
     open: root.popupOpen
-    contentWidth: popup.fittedContentWidth(Style.space(300))
-    contentHeight: popup.fittedContentHeight(column.implicitHeight)
+    contentWidth: popup.fittedContentWidth(Style.space(480))
+    contentHeight: popup.fittedContentHeight(hero.implicitHeight)
 
-    Column {
-      id: column
+    HeroView {
+      id: hero
       width: parent.width
-      spacing: Style.space(8)
-
-      Row {
-        width: parent.width
-        Text {
-          textFormat: Text.PlainText
-          width: parent.width / 2
-          text: strings.t("title")
-          color: Commons.Color.popups.text
-          font.family: Style.font.family
-          font.pixelSize: Style.font.subtitle
-          font.bold: true
-        }
-        Text {
-          textFormat: Text.PlainText
-          width: parent.width / 2
-          horizontalAlignment: Text.AlignRight
-          text: stream.iface !== "" ? strings.t("interface").arg(stream.iface) : ""
-          color: Commons.Color.popups.text
-          opacity: 0.7
-          font.family: Style.font.family
-          font.pixelSize: Style.font.body
-        }
-      }
-
-      Waveform {
-        width: parent.width
-        height: Style.space(90)
-        downPoints: stream.downHistory
-        upPoints: stream.upHistory
-        slots: stream.historySize
-        downColor: Commons.Color.accent
-        upColor: Commons.Color.warning
-        axisColor: Qt.rgba(Commons.Color.popups.text.r, Commons.Color.popups.text.g, Commons.Color.popups.text.b, 0.25)
-      }
-
-      Row {
-        width: parent.width
-        Column {
-          width: parent.width / 2
-          Text {
-            textFormat: Text.PlainText
-            text: "↓ " + root.rate(stream.down)
-            color: Commons.Color.accent
-            font.family: Style.font.family
-            font.pixelSize: Style.font.body
-            font.bold: true
-          }
-          Text {
-            textFormat: Text.PlainText
-            text: strings.t("peak").arg(root.rate(stream.peakDown))
-            color: Commons.Color.popups.text
-            opacity: 0.6
-            font.family: Style.font.family
-            font.pixelSize: Style.font.caption !== undefined ? Style.font.caption : Style.font.body
-          }
-        }
-        Column {
-          width: parent.width / 2
-          Text {
-            textFormat: Text.PlainText
-            horizontalAlignment: Text.AlignRight
-            width: parent.width
-            text: "↑ " + root.rate(stream.up)
-            color: Commons.Color.warning
-            font.family: Style.font.family
-            font.pixelSize: Style.font.body
-            font.bold: true
-          }
-          Text {
-            textFormat: Text.PlainText
-            horizontalAlignment: Text.AlignRight
-            width: parent.width
-            text: strings.t("peak").arg(root.rate(stream.peakUp))
-            color: Commons.Color.popups.text
-            opacity: 0.6
-            font.family: Style.font.family
-            font.pixelSize: Style.font.caption !== undefined ? Style.font.caption : Style.font.body
-          }
-        }
-      }
-
-      Text {
-        textFormat: Text.PlainText
-        width: parent.width
-        text: stream.online ? strings.t("hint") : strings.t("waiting")
-        color: Commons.Color.popups.text
-        opacity: 0.5
-        font.family: Style.font.family
-        font.pixelSize: Style.font.body
-      }
+      stream: stream
+      strings: strings
+      version: root.version
+      fontFamily: Style.font.family
+      fontSize: Style.font.body
+      cell: Style.spaceReal(6)
+      gap: Style.space(10)
+      waveHeight: Style.space(110)
     }
   }
 }
