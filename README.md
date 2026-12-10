@@ -40,7 +40,7 @@ down. It runs `riptide --json-stream` as its engine.
 
 ```bash
 git clone https://github.com/PR0M4XIMUS/riptide && cd riptide
-./install.sh              # builds the engine, links the plugin, puts it on the bar
+./install.sh              # builds the engine, copies the plugin, puts it on the bar
 ./install.sh --uninstall
 ```
 

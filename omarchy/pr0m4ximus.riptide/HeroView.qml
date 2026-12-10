@@ -15,8 +15,9 @@ Column {
   property real waveHeight: 110
   property string version: "dev"
   // Animation: durations in ms (0 turns motion off); only animate while shown.
-  property int easeMs: 400
+  property int easeMs: 220
   property int sampleMs: 250
+  property int slideDuration: 250
   property bool active: true
 
   // Rates glide to each new sample instead of jumping.
@@ -109,6 +110,8 @@ Column {
     upPoints: root.stream.upHistory
     slots: root.stream.historySize
     sampleMs: root.sampleMs
+    slideDuration: root.slideDuration
+    easeMs: root.easeMs
     active: root.active
   }
 

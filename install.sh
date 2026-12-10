@@ -12,7 +12,8 @@ PLUGIN_DST="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/plugins/$ID"
 
 if [[ ${1:-} == "--uninstall" ]]; then
   omarchy plugin disable "$ID" 2>/dev/null || true
-  rm -f "$PLUGIN_DST"
+  rm -rf "$PLUGIN_DST"
+  omarchy-restart-shell &>/dev/null || true
   echo "Riptide removed."
   exit 0
 fi

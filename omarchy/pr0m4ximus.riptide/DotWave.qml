@@ -13,6 +13,8 @@ Canvas {
   property real pitchY: 4
   property real dotSize: 2
   property int sampleMs: 250
+  property int slideDuration: 250
+  property int easeMs: 220
   property bool active: true
 
   // 0..1 progress between the previous sample and the newest one; the wave
@@ -21,7 +23,7 @@ Canvas {
   NumberAnimation on scroll {
     id: slide
     from: 0; to: 1
-    duration: root.sampleMs
+    duration: root.slideDuration
     running: false
   }
   onScrollChanged: requestPaint()
@@ -30,11 +32,11 @@ Canvas {
   property real scaleShown: 10240
   readonly property real scaleTarget: scaleOf()
   onScaleTargetChanged: scaleShown = scaleTarget
-  Behavior on scaleShown { enabled: root.active; NumberAnimation { duration: 600; easing.type: Easing.OutCubic } }
+  Behavior on scaleShown { enabled: root.active; NumberAnimation { duration: root.easeMs; easing.type: Easing.OutCubic } }
   onScaleShownChanged: requestPaint()
 
   antialiasing: true
-  onDownPointsChanged: { if (active && sampleMs > 0) { slide.restart() } else { scroll = 1 }; requestPaint() }
+  onDownPointsChanged: { if (active && slideDuration > 0) { slide.restart() } else { scroll = 1 }; requestPaint() }
   onUpPointsChanged: requestPaint()
   onWidthChanged: requestPaint()
   onHeightChanged: requestPaint()
