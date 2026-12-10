@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Install the Riptide plugin for the Omarchy shell.
-#   ./install.sh            build the engine, link the plugin, put it on the bar
+#   ./install.sh            build the engine, copy the plugin, put it on the bar
 #   ./install.sh --no-bar   same, but leave the bar alone
 #   ./install.sh --uninstall
 set -euo pipefail
@@ -24,7 +24,9 @@ mkdir -p "$PLUGIN_SRC/bin"
 (cd "$ROOT" && go build -ldflags "-s -w -X main.version=$version" -o "$PLUGIN_SRC/bin/riptide" ./cmd/riptide)
 
 mkdir -p "$(dirname "$PLUGIN_DST")"
-ln -sfn "$PLUGIN_SRC" "$PLUGIN_DST"
+# A real folder, not a symlink: the shell does not watch or validate linked plugins.
+rm -rf "$PLUGIN_DST"
+cp -r "$PLUGIN_SRC" "$PLUGIN_DST"
 
 if [[ ${1:-} != "--no-bar" ]]; then
   omarchy bar put "$ID" --section right || echo "Add the widget manually: omarchy bar put $ID --section right"

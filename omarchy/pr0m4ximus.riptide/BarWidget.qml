@@ -48,7 +48,7 @@ BarWidget {
     onPressed: function(mouseButton) {
       if (mouseButton === Qt.RightButton) {
         root.popupOpen = false
-        root.bar.run("omarchy-launch-tui riptide")
+        root.bar.run("omarchy-launch-tui '" + root.pluginDir + "/bin/riptide'")
       } else {
         root.popupOpen = !root.popupOpen
       }
