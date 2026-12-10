@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "pr0m4ximus.riptide",
+  "name": "Riptide",
+  "version": "0.1.0",
+  "author": "PR0M4XIMUS",
+  "license": "MIT",
+  "homepage": "https://github.com/PR0M4XIMUS/riptide",
+  "description": "See your network breathe: live up/down waveform for the Omarchy bar.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Riptide",
+    "description": "Live network throughput waveform with a full TUI one click away.",
+    "category": "Network",
+    "aliases": ["network", "bandwidth", "netspeed"],
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

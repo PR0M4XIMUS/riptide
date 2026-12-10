@@ -1,0 +1,12 @@
+{
+  "title": "Riptide",
+  "download": "Download",
+  "upload": "Upload",
+  "peak": "peak %1",
+  "offline": "No network data",
+  "waiting": "Waiting for data…",
+  "interface": "Interface %1",
+  "hint": "Right click opens the full view",
+  "tooltip": "↓ %1  ↑ %2",
+  "window": "last %1 s"
+}

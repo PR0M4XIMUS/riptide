@@ -27,6 +27,25 @@
   <a href="#documentation">docs</a>
 </p>
 
+## Omarchy plugin
+
+Riptide ships as a bar widget for the [Omarchy](https://omarchy.org) shell,
+in [`omarchy/pr0m4ximus.riptide`](omarchy/pr0m4ximus.riptide). The widget is
+a single wave icon that dims when idle and turns urgent when the link is
+down. It runs `riptide --json-stream` as its engine.
+
+- **Hover:** current download and upload rate.
+- **Left click:** popup with a mirrored waveform (download above, upload below), rates and peaks.
+- **Right click:** the full TUI in Omarchy's terminal.
+
+```bash
+git clone https://github.com/PR0M4XIMUS/riptide && cd riptide
+./install.sh              # builds the engine, links the plugin, puts it on the bar
+./install.sh --uninstall
+```
+
+Riptide is a fork of [programmersd21/flow](https://github.com/programmersd21/flow) (MIT).
+
 ---
 
 ## Contents

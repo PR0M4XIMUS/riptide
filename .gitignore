@@ -45,3 +45,6 @@ desktop.ini
 # Go workspace
 go.work
 go.work.sum
+
+# Riptide plugin engine (built by install.sh)
+/omarchy/*/bin/
