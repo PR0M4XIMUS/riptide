@@ -50,6 +50,8 @@ A real `--json-stream` line looks like this (numbers are floats):
 | `peak_down_bps` | number | bytes per second | highest download rate since this process started |
 | `peak_up_bps` | number | bytes per second | highest upload rate since this process started |
 | `unit_display` | string | | unit of the larger of the two `*_human` strings (for example `MB/s`, or `Mb/s` with `--bits`) |
+| `session_down_bytes` / `session_up_bytes` | number | bytes | traffic counted since this process started |
+| `today_down_bytes` / `today_up_bytes` | number | bytes | persisted daily total at start plus this process's traffic |
 
 Rules worth knowing:
 

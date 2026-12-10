@@ -311,6 +311,7 @@ func runOnce(smp *sampler.Sampler, asJSON bool, bits bool, refresh time.Duration
 		cumulativeDelta(s.UpTotal, s1.UpTotal))
 
 	if asJSON {
+		onceBaseDown, onceBaseUp := todayTotals(true)
 		down := ui.FormatBpsExt(s.DownBps, ui.UnitAuto, bits)
 		up := ui.FormatBpsExt(s.UpBps, ui.UnitAuto, bits)
 		out := map[string]interface{}{
@@ -327,6 +328,10 @@ func runOnce(smp *sampler.Sampler, asJSON bool, bits bool, refresh time.Duration
 			"peak_down_bps":             tr.PeakDown,
 			"peak_up_bps":               tr.PeakUp,
 			"unit_display":              autoUnitExt(math.Max(s.DownBps, s.UpBps), bits),
+			"session_down_bytes":        tr.TodayDown,
+			"session_up_bytes":          tr.TodayUp,
+			"today_down_bytes":          onceBaseDown + tr.TodayDown,
+			"today_up_bytes":            onceBaseUp + tr.TodayUp,
 		}
 		enc := json.NewEncoder(os.Stdout)
 		enc.SetIndent("", "  ")
