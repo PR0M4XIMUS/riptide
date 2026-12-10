@@ -75,6 +75,9 @@ BarWidget {
       cell: Style.spaceReal(6)
       gap: Style.space(10)
       waveHeight: Style.space(110)
+      active: popup.open
+      easeMs: Style.duration(700)
+      sampleMs: Style.duration(1000)
     }
   }
 }

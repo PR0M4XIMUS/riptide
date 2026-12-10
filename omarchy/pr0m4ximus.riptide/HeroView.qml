@@ -14,6 +14,16 @@ Column {
   property real gap: 10
   property real waveHeight: 110
   property string version: "dev"
+  // Animation: durations in ms (0 turns motion off); only animate while shown.
+  property int easeMs: 700
+  property int sampleMs: 1000
+  property bool active: true
+
+  // Rates glide to each new sample instead of jumping.
+  property real shownDown: stream ? stream.down : 0
+  property real shownUp: stream ? stream.up : 0
+  Behavior on shownDown { enabled: root.active; NumberAnimation { duration: root.easeMs; easing.type: Easing.OutCubic } }
+  Behavior on shownUp { enabled: root.active; NumberAnimation { duration: root.easeMs; easing.type: Easing.OutCubic } }
 
   spacing: gap
 
@@ -51,8 +61,8 @@ Column {
     width: root.width
     Repeater {
       model: [
-        { dl: true, bps: root.stream.down, peak: root.stream.peakDown, total: root.stream.sessionDown },
-        { dl: false, bps: root.stream.up, peak: root.stream.peakUp, total: root.stream.sessionUp }
+        { dl: true, bps: root.shownDown, peak: root.stream.peakDown, total: root.stream.sessionDown },
+        { dl: false, bps: root.shownUp, peak: root.stream.peakUp, total: root.stream.sessionUp }
       ]
       delegate: Column {
         id: rate
@@ -98,6 +108,8 @@ Column {
     downPoints: root.stream.downHistory
     upPoints: root.stream.upHistory
     slots: root.stream.historySize
+    sampleMs: root.sampleMs
+    active: root.active
   }
 
   Item {

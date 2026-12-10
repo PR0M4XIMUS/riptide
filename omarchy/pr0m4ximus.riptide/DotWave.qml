@@ -12,9 +12,29 @@ Canvas {
   property real pitchX: 4
   property real pitchY: 4
   property real dotSize: 2
+  property int sampleMs: 1000
+  property bool active: true
+
+  // 0..1 progress between the previous sample and the newest one; the wave
+  // slides left by one sample per interval instead of stepping.
+  property real scroll: 1
+  NumberAnimation on scroll {
+    id: slide
+    from: 0; to: 1
+    duration: root.sampleMs
+    running: false
+  }
+  onScrollChanged: requestPaint()
+
+  // Vertical scale eases so a burst doesn't rescale the whole wave at once.
+  property real scaleShown: 10240
+  readonly property real scaleTarget: scaleOf()
+  onScaleTargetChanged: scaleShown = scaleTarget
+  Behavior on scaleShown { enabled: root.active; NumberAnimation { duration: 600; easing.type: Easing.OutCubic } }
+  onScaleShownChanged: requestPaint()
 
   antialiasing: true
-  onDownPointsChanged: requestPaint()
+  onDownPointsChanged: { if (active && sampleMs > 0) { slide.restart() } else { scroll = 1 }; requestPaint() }
   onUpPointsChanged: requestPaint()
   onWidthChanged: requestPaint()
   onHeightChanged: requestPaint()
@@ -30,6 +50,7 @@ Canvas {
   function at(list, pos) {
     var idx = pos - (slots - list.length)
     if (idx < 0) return -1
+    if (idx > list.length - 1) idx = list.length - 1
     var lo = Math.floor(idx)
     var hi = Math.min(list.length - 1, lo + 1)
     var f = idx - lo
@@ -42,7 +63,8 @@ Canvas {
     var cols = Math.max(2, Math.floor(width / pitchX))
     var rows = Math.max(1, Math.floor((height / 2 - 2) / pitchY))
     var axis = Math.round(height / 2)
-    var scale = scaleOf()
+    var scale = scaleShown
+    var shift = 1 - scroll
 
     // axis
     ctx.fillStyle = Palette.border
@@ -50,7 +72,7 @@ Canvas {
 
     for (var c = 0; c < cols; c++) {
       var x = c * pitchX + pitchX / 2
-      var pos = (slots - 1) - (cols - 1 - c) * (slots - 1) / (cols - 1)
+      var pos = (slots - 1) - shift - (cols - 1 - c) * (slots - 1) / (cols - 1)
       for (var side = 0; side < 2; side++) {
         var v = at(side === 0 ? downPoints : upPoints, pos)
         var lit = v < 0 ? 0 : Math.ceil(Math.sqrt(Math.min(1, v / scale)) * rows)
