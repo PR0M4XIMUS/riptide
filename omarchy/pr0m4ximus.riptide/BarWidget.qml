@@ -76,8 +76,8 @@ BarWidget {
       gap: Style.space(10)
       waveHeight: Style.space(110)
       active: popup.open
-      easeMs: Style.duration(700)
-      sampleMs: Style.duration(1000)
+      easeMs: Style.duration(400)
+      sampleMs: Style.duration(stream.intervalMs)
     }
   }
 }

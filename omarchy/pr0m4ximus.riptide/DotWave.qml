@@ -8,11 +8,11 @@ Canvas {
 
   property var downPoints: []
   property var upPoints: []
-  property int slots: 60
+  property int slots: 240
   property real pitchX: 4
   property real pitchY: 4
   property real dotSize: 2
-  property int sampleMs: 1000
+  property int sampleMs: 250
   property bool active: true
 
   // 0..1 progress between the previous sample and the newest one; the wave

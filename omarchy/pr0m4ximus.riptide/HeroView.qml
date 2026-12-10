@@ -15,8 +15,8 @@ Column {
   property real waveHeight: 110
   property string version: "dev"
   // Animation: durations in ms (0 turns motion off); only animate while shown.
-  property int easeMs: 700
-  property int sampleMs: 1000
+  property int easeMs: 400
+  property int sampleMs: 250
   property bool active: true
 
   // Rates glide to each new sample instead of jumping.
@@ -115,7 +115,7 @@ Column {
   Item {
     width: root.width
     height: axisLeft.implicitHeight
-    Label { id: axisLeft; text: "-" + root.stream.historySize + "s" }
+    Label { id: axisLeft; text: "-" + Math.round(root.stream.historySize * root.sampleMs / 1000) + "s" }
     Label { anchors.right: parent.right; text: "now ▎" }
   }
 

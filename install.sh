@@ -31,5 +31,5 @@ cp -r "$PLUGIN_SRC" "$PLUGIN_DST"
 if [[ ${1:-} != "--no-bar" ]]; then
   omarchy bar put "$ID" --section right || echo "Add the widget manually: omarchy bar put $ID --section right"
 fi
-omarchy-shell shell reloadPlugins 2>/dev/null || true
+omarchy-restart-shell &>/dev/null || true   # the shell caches plugin code until restarted
 echo "Riptide installed. Left click: waveform. Right click: full TUI."

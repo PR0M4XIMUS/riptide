@@ -8,7 +8,9 @@ Item {
 
   property string pluginDir: ""
   property bool running: true
-  property int historySize: 60
+  // Four samples a second keeps the popup fluid; the history spans 60 s.
+  property int intervalMs: 250
+  property int historySize: 240
 
   property real down: 0
   property real up: 0
@@ -83,7 +85,7 @@ Item {
     id: proc
     running: root.running
     command: ["sh", "-c",
-      "d=\"$1\"; if [ -x \"$d/bin/riptide\" ]; then exec \"$d/bin/riptide\" --json-stream --refresh 1s --no-color; fi; exec riptide --json-stream --refresh 1s --no-color",
+      "d=\"$1\"; if [ -x \"$d/bin/riptide\" ]; then exec \"$d/bin/riptide\" --json-stream --refresh " + root.intervalMs + "ms --no-color; fi; exec riptide --json-stream --refresh " + root.intervalMs + "ms --no-color",
       "_", root.pluginDir]
     stdout: SplitParser {
       splitMarker: "\n"
