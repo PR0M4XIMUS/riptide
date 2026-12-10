@@ -7,8 +7,8 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 
-	"github.com/programmersd21/flow/internal/config"
-	"github.com/programmersd21/flow/internal/theme"
+	"github.com/PR0M4XIMUS/riptide/internal/config"
+	"github.com/PR0M4XIMUS/riptide/internal/theme"
 )
 
 type settingItem struct {
@@ -154,7 +154,7 @@ func renderSettings(m Model) string {
 		descBudget = 8
 	}
 
-	title := theme.Title().Bold(true).Render("flow") + "  " + theme.Dim().Render("settings")
+	title := theme.Title().Bold(true).Render("riptide") + "  " + theme.Dim().Render("settings")
 	var rows []string
 	if !m.hideChrome {
 		rows = append(rows, "", "  "+title, "  "+theme.Dim().Render("j/k move · enter toggle · esc close"), "")

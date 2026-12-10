@@ -124,7 +124,7 @@ jobs:
             experimental-features = nix-command flakes
 
       - name: Build with Nix
-        run: nix build .#flow --print-build-logs
+        run: nix build .#riptide --print-build-logs
 
       - name: Run built binary
-        run: ./result/bin/flow --version
+        run: ./result/bin/riptide --version

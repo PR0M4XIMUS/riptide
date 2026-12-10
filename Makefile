@@ -1,12 +1,12 @@
-BINARY    := flow
-CMD       := ./cmd/flow
+BINARY    := riptide
+CMD       := ./cmd/riptide
 VERSION   := $(shell tr -d '[:space:]' < VERSION 2>/dev/null || echo "0.0.0-dev")
 LDFLAGS   := -ldflags "-s -w -X main.version=$(VERSION)"
 GOFLAGS   :=
 
 # Cross-platform detection
 ifeq ($(OS),Windows_NT)
-BINARY    := flow.exe
+BINARY    := riptide.exe
 MKDIR     := mkdir
 RMDIR     := -rmdir /s /q
 SEP       := \\
@@ -22,9 +22,9 @@ endif
 
 BUILDDIR  := bin
 
-# Install destination. With PREFIX set, flow goes to PREFIX/bin (prefixed by
+# Install destination. With PREFIX set, riptide goes to PREFIX/bin (prefixed by
 # DESTDIR for packaging). Without PREFIX, Unix prefers ~/.local/bin when it is
-# already on PATH so `flow` works with no root and no PATH edits; otherwise it
+# already on PATH so `riptide` works with no root and no PATH edits; otherwise it
 # falls back to Go's bin directory. Windows uses Go's bin directory.
 GO_BIN_DIR := $(shell go env GOBIN 2>/dev/null)
 ifeq ($(GO_BIN_DIR),)
@@ -63,11 +63,11 @@ all: build
 $(BUILDDIR):
 	$(MKDIR) $(BUILDDIR)
 
-## build: compile the binary into ./bin/flow
+## build: compile the binary into ./bin/riptide
 build: $(BUILDDIR)
 	go build $(GOFLAGS) $(LDFLAGS) -o $(BUILDDIR)$(SEP)$(BINARY) $(CMD)
 
-## install: build from source and install flow (override PREFIX=/usr/local)
+## install: build from source and install riptide (override PREFIX=/usr/local)
 install: build
 ifeq ($(OS),Windows_NT)
 	@if not exist "$(DEST_BIN_DIR)" mkdir "$(DEST_BIN_DIR)"
@@ -197,19 +197,19 @@ bench:
 
 ## cross: cross-compile the release targets CGO-free (version injected like release builds)
 cross:
-	CGO_ENABLED=0 GOOS=linux   GOARCH=amd64 go build $(GOFLAGS) $(LDFLAGS) -o bin/flow-linux-amd64   ./cmd/flow
-	CGO_ENABLED=0 GOOS=linux   GOARCH=arm64 go build $(GOFLAGS) $(LDFLAGS) -o bin/flow-linux-arm64   ./cmd/flow
-	CGO_ENABLED=0 GOOS=darwin  GOARCH=amd64 go build $(GOFLAGS) $(LDFLAGS) -o bin/flow-darwin-amd64  ./cmd/flow
-	CGO_ENABLED=0 GOOS=darwin  GOARCH=arm64 go build $(GOFLAGS) $(LDFLAGS) -o bin/flow-darwin-arm64  ./cmd/flow
-	CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build $(GOFLAGS) $(LDFLAGS) -o bin/flow-windows-amd64.exe ./cmd/flow
-	CGO_ENABLED=0 GOOS=windows GOARCH=arm64 go build $(GOFLAGS) $(LDFLAGS) -o bin/flow-windows-arm64.exe ./cmd/flow
+	CGO_ENABLED=0 GOOS=linux   GOARCH=amd64 go build $(GOFLAGS) $(LDFLAGS) -o bin/riptide-linux-amd64   ./cmd/riptide
+	CGO_ENABLED=0 GOOS=linux   GOARCH=arm64 go build $(GOFLAGS) $(LDFLAGS) -o bin/riptide-linux-arm64   ./cmd/riptide
+	CGO_ENABLED=0 GOOS=darwin  GOARCH=amd64 go build $(GOFLAGS) $(LDFLAGS) -o bin/riptide-darwin-amd64  ./cmd/riptide
+	CGO_ENABLED=0 GOOS=darwin  GOARCH=arm64 go build $(GOFLAGS) $(LDFLAGS) -o bin/riptide-darwin-arm64  ./cmd/riptide
+	CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build $(GOFLAGS) $(LDFLAGS) -o bin/riptide-windows-amd64.exe ./cmd/riptide
+	CGO_ENABLED=0 GOOS=windows GOARCH=arm64 go build $(GOFLAGS) $(LDFLAGS) -o bin/riptide-windows-arm64.exe ./cmd/riptide
 
 ## smoke: exercise the real binary the way scripts use it
 smoke: build
 	$(BUILDDIR)$(SEP)$(BINARY) --version
 	$(BUILDDIR)$(SEP)$(BINARY) --once
 	$(BUILDDIR)$(SEP)$(BINARY) --once --json
-	go test ./cmd/flow -run 'TestCLI' -count=1
+	go test ./cmd/riptide -run 'TestCLI' -count=1
 
 ## help: print this message
 help:

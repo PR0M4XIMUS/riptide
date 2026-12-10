@@ -1,8 +1,8 @@
 # .gitignore
 
 # Compiled binaries
-/flow
-/flow.exe
+/riptide
+/riptide.exe
 /bin/
 /dist/
 

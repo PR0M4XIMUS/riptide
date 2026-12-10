@@ -1,4 +1,4 @@
-# releasing flow
+# releasing riptide
 
 How a release is cut, what the workflow does with it, and the manual steps
 that still live outside this repository (Homebrew tap, AUR).
@@ -8,7 +8,7 @@ that still live outside this repository (Homebrew tap, AUR).
 1. Bump `VERSION` (the single source of truth, currently `1.1.0`) and
    update `package.nix` to match: its `version` field is hardcoded, and
    `vendorHash` must be refreshed for the new module graph. `nix build
-   .#flow` fails with the correct hash in its error output when the stored
+   .#riptide` fails with the correct hash in its error output when the stored
    one is stale; paste that value in. CI has a Nix build job, so a stale
    hash fails loudly before release.
 2. Write the `CHANGELOG.md` entry for the new version.
@@ -31,7 +31,7 @@ changes on `main`, or on manual dispatch. In order, it:
 6. creates the `vVERSION` tag, or verifies an existing one points at this
    commit (it refuses to retarget a tag),
 7. runs GoReleaser, which publishes the GitHub release and updates the
-   Homebrew formula in `programmersd21/homebrew-flow`.
+   Homebrew formula in `programmersd21/homebrew-riptide`.
 
 GoReleaser builds CGO-free binaries for Linux, macOS, and Windows on amd64
 and arm64, archives them with `README.md`, `LICENSE`, and `CHANGELOG.md`
@@ -43,9 +43,9 @@ GoReleaser is disabled; `CHANGELOG.md` is maintained by hand.
 The workflow needs one repository Actions secret, `HOMEBREW_TAP_TOKEN`:
 
 - a fine-grained personal access token with access to the
-  `programmersd21/homebrew-flow` repository,
+  `programmersd21/homebrew-riptide` repository,
 - **Contents: read and write** permission,
-- added at `flow → Settings → Secrets and variables → Actions → New
+- added at `riptide → Settings → Secrets and variables → Actions → New
   repository secret` under exactly that name.
 
 Never put the token in the repository, workflow YAML, or a commit. The
@@ -61,7 +61,7 @@ cannot be automated from here.
   result `goreleaser check` exits nonzero on this configuration even
   though it is valid. That is the only known deprecation warning. We keep
   the formula intentionally: the documented install path is
-  `brew install programmersd21/flow/flow`, and the formula serves both
+  `brew install PR0M4XIMUS/riptide/riptide`, and the formula serves both
   macOS and Linuxbrew. A Cask migration means restructuring the tap
   (`Casks/` plus `tap_migrations.json`) and verifying the new
   install/upgrade path. Treat it as its own tested change, never as a
@@ -69,7 +69,7 @@ cannot be automated from here.
 
 ## AUR package
 
-`flow-network-monitor-bin` is maintained by Rafael Dominiquini, not by this
+`riptide-network-monitor-bin` is maintained by Rafael Dominiquini, not by this
 repository. There is no AUR token in GitHub Actions and this project does
 not push to the AUR automatically. Its `PKGBUILD` downloads the released
 Linux archives and verifies their checksums.
@@ -85,8 +85,8 @@ To collect the checksums after a release:
 
 ```sh
 version="$(tr -d '[:space:]' < VERSION)"
-gh release download "v${version}" --pattern checksums.txt -O /tmp/flow-checksums.txt
-grep "flow_${version}_linux_" /tmp/flow-checksums.txt
+gh release download "v${version}" --pattern checksums.txt -O /tmp/riptide-checksums.txt
+grep "riptide_${version}_linux_" /tmp/riptide-checksums.txt
 ```
 
 AUR packaging counts as verified only when the published package reports
@@ -99,17 +99,17 @@ Last recorded state, from the v1.2.0 release candidate (local
 verification, Linux amd64): `make check`, `make smoke`, `make cross`
 (all six targets), `go test -race ./...`, short fuzz runs on the UI,
 render, and theme targets, `govulncheck ./...` (clean), and
-`nix build .#flow` all pass. macOS/Windows test jobs run in CI only.
+`nix build .#riptide` all pass. macOS/Windows test jobs run in CI only.
 Release-side facts below are unchanged from v0.4.4:
 
 
 
 - v0.4.4 GitHub release: verified (six platform archives plus
   `checksums.txt`).
-- v0.4.4 Homebrew formula: verified in `programmersd21/homebrew-flow`
-  (`Formula/flow.rb`). Automatic `brews` publishing has been exercised
+- v0.4.4 Homebrew formula: verified in `programmersd21/homebrew-riptide`
+  (`Formula/riptide.rb`). Automatic `brews` publishing has been exercised
   end-to-end by the release workflow.
-- v0.4.4 AUR package: `flow-network-monitor-bin` at 0.4.4, checksums
+- v0.4.4 AUR package: `riptide-network-monitor-bin` at 0.4.4, checksums
   matching the GitHub release assets; maintained outside this repository.
 
 Update this section when a release changes any of those facts.
@@ -120,7 +120,7 @@ The workflow refuses to run GoReleaser when a GitHub release for the tag
 already exists: re-running it would overwrite the published assets and
 checksums in place. If the GitHub release succeeded but the Homebrew
 update failed, fix `HOMEBREW_TAP_TOKEN` (or the tap commit) and repair
-`Formula/flow.rb` in `programmersd21/homebrew-flow` directly instead of
+`Formula/riptide.rb` in `programmersd21/homebrew-riptide` directly instead of
 re-publishing the release.
 
 Do not move or recreate an existing release tag to retry publication.
@@ -136,6 +136,6 @@ requests targeting `main`, and can also be started manually. It runs:
 - CLI smoke tests;
 - macOS and Windows race-enabled test suites;
 - cross-compilation for all release targets;
-- a Nix build of `.#flow` (which runs the unit suite in the sandbox,
+- a Nix build of `.#riptide` (which runs the unit suite in the sandbox,
   skipping only the network-dependent CLI tests) and a `--version` run of
   the result.

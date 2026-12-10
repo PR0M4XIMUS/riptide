@@ -54,7 +54,7 @@ func (m Model) exportSnapshot() (string, error) {
 		dir = "."
 	}
 
-	base := filepath.Join(dir, "flow-"+stamp)
+	base := filepath.Join(dir, "riptide-"+stamp)
 	ansi, ansiPath, err := createUnique(base + ".ansi")
 	if err != nil {
 		return "", err

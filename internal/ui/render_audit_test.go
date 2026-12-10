@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/programmersd21/flow/internal/render"
-	"github.com/programmersd21/flow/internal/theme"
+	"github.com/PR0M4XIMUS/riptide/internal/render"
+	"github.com/PR0M4XIMUS/riptide/internal/theme"
 )
 
 func TestAreaFillNeverExceedsBounds(t *testing.T) {

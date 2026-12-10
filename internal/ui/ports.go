@@ -6,8 +6,8 @@ import (
 	"time"
 
 	"charm.land/lipgloss/v2"
-	"github.com/programmersd21/flow/internal/ports"
-	"github.com/programmersd21/flow/internal/theme"
+	"github.com/PR0M4XIMUS/riptide/internal/ports"
+	"github.com/PR0M4XIMUS/riptide/internal/theme"
 )
 
 var brailleSpinner = []string{"⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"}

@@ -1,6 +1,6 @@
-# Contributing to flow
+# Contributing to riptide
 
-flow is implemented in Go. Keep changes focused and preserve the existing
+riptide is implemented in Go. Keep changes focused and preserve the existing
 sampling, CLI, configuration, and terminal compatibility contracts.
 
 ## Setup
@@ -8,10 +8,10 @@ sampling, CLI, configuration, and terminal compatibility contracts.
 Requires Go 1.26+ and git.
 
 ```sh
-git clone https://github.com/programmersd21/flow
-cd flow
+git clone https://github.com/PR0M4XIMUS/riptide
+cd riptide
 make build
-./bin/flow --version
+./bin/riptide --version
 ```
 
 ## Checks
@@ -39,11 +39,11 @@ intentional, and call it out in the PR.
 
 ## Repository layout
 
-- `cmd/flow` is the entry point: flags, one-shot modes, TUI wiring.
+- `cmd/riptide` is the entry point: flags, one-shot modes, TUI wiring.
 - `internal/collector` reads OS counters; `internal/sampler` turns them
   into rates; `internal/ui` owns all screen state and rendering;
   `internal/render` and `internal/theme` are the drawing and palette layers.
-- `docs/architecture.md` describes the data flow and the invariants the
+- `docs/architecture.md` describes the data riptide and the invariants the
   test suite enforces.
 
 ## Code of conduct

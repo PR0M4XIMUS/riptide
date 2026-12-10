@@ -23,20 +23,20 @@ var (
 
 func skipNetworkTest(t *testing.T) {
 	t.Helper()
-	if os.Getenv("FLOW_SKIP_NETWORK_TESTS") != "" {
-		t.Skip("skipping network-dependent CLI test (FLOW_SKIP_NETWORK_TESTS set)")
+	if os.Getenv("RIPTIDE_SKIP_NETWORK_TESTS") != "" {
+		t.Skip("skipping network-dependent CLI test (RIPTIDE_SKIP_NETWORK_TESTS set)")
 	}
 }
 
 func buildBinary(t *testing.T) string {
 	t.Helper()
 	buildOnce.Do(func() {
-		dir, err := os.MkdirTemp("", "flow-cli-test")
+		dir, err := os.MkdirTemp("", "riptide-cli-test")
 		if err != nil {
 			buildErr = err
 			return
 		}
-		binPath = filepath.Join(dir, "flow")
+		binPath = filepath.Join(dir, "riptide")
 		if runtime.GOOS == "windows" {
 			binPath += ".exe"
 		}
@@ -47,7 +47,7 @@ func buildBinary(t *testing.T) string {
 		}
 	})
 	if buildErr != nil {
-		t.Fatalf("building flow: %v", buildErr)
+		t.Fatalf("building riptide: %v", buildErr)
 	}
 	return binPath
 }
@@ -67,8 +67,8 @@ func runCLI(t *testing.T, timeout time.Duration, args ...string) result {
 
 	cmd := exec.Command(bin, args...)
 	cmd.Env = append(os.Environ(),
-		"FLOW_CONFIG="+filepath.Join(ctxDir, "config.toml"),
-		"FLOW_DATA="+dataDir,
+		"RIPTIDE_CONFIG="+filepath.Join(ctxDir, "config.toml"),
+		"RIPTIDE_DATA="+dataDir,
 		"NO_COLOR=1",
 		"HOME="+ctxDir,
 	)
@@ -78,7 +78,7 @@ func runCLI(t *testing.T, timeout time.Duration, args ...string) result {
 	cmd.Stderr = &errBuf
 
 	if err := cmd.Start(); err != nil {
-		t.Fatalf("starting flow: %v", err)
+		t.Fatalf("starting riptide: %v", err)
 	}
 
 	done := make(chan error, 1)
@@ -123,10 +123,10 @@ func TestCLIVersion(t *testing.T) {
 		t.Fatalf("exit = %d, stderr: %s", got.exitCode, got.stderr)
 	}
 
-	if !strings.HasPrefix(got.stdout, "flow ") {
-		t.Errorf("stdout = %q, want a line starting with \"flow \"", got.stdout)
+	if !strings.HasPrefix(got.stdout, "riptide ") {
+		t.Errorf("stdout = %q, want a line starting with \"riptide \"", got.stdout)
 	}
-	if strings.TrimSpace(got.stdout) == "flow" {
+	if strings.TrimSpace(got.stdout) == "riptide" {
 		t.Error("--version printed no version")
 	}
 }
@@ -486,7 +486,7 @@ func TestCLIViewAndThemeAndWindowAccepted(t *testing.T) {
 	} {
 		got := runCLI(t, 20*time.Second, args...)
 		if got.exitCode != 0 {
-			t.Errorf("flow %v: exit = %d, stderr: %s",
+			t.Errorf("riptide %v: exit = %d, stderr: %s",
 				strings.Join(args, " "), got.exitCode, got.stderr)
 		}
 	}

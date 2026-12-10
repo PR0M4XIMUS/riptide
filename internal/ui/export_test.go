@@ -8,7 +8,7 @@ import (
 
 func TestCreateUniqueDoesNotOverwrite(t *testing.T) {
 	dir := t.TempDir()
-	path := filepath.Join(dir, "flow.txt")
+	path := filepath.Join(dir, "riptide.txt")
 
 	first, firstName, err := createUnique(path)
 	if err != nil {

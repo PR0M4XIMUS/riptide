@@ -9,11 +9,11 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 
-	"github.com/programmersd21/flow/internal/config"
-	"github.com/programmersd21/flow/internal/ports"
-	"github.com/programmersd21/flow/internal/processes"
-	"github.com/programmersd21/flow/internal/sampler"
-	"github.com/programmersd21/flow/internal/theme"
+	"github.com/PR0M4XIMUS/riptide/internal/config"
+	"github.com/PR0M4XIMUS/riptide/internal/ports"
+	"github.com/PR0M4XIMUS/riptide/internal/processes"
+	"github.com/PR0M4XIMUS/riptide/internal/sampler"
+	"github.com/PR0M4XIMUS/riptide/internal/theme"
 )
 
 func pingSettingIndex(t *testing.T) int {
@@ -34,7 +34,7 @@ func sendKeyMsg(t *testing.T, m Model, msg tea.KeyMsg) Model {
 }
 
 func TestPingStaleChainDroppedAfterToggle(t *testing.T) {
-	t.Setenv("FLOW_CONFIG", filepath.Join(t.TempDir(), "config.toml"))
+	t.Setenv("RIPTIDE_CONFIG", filepath.Join(t.TempDir(), "config.toml"))
 	m := newTestModel(t, 80, 24)
 	m.cfg.Latency.Enabled = true
 	m.cfg.PingTarget = "example.com"

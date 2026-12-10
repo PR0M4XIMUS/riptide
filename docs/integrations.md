@@ -1,6 +1,6 @@
 # status bar integrations
 
-flow is designed to live in a status bar. Three output modes cover every
+riptide is designed to live in a status bar. Three output modes cover every
 bar:
 
 1. `--tiny`: one pre-colored line, cheapest option.
@@ -9,26 +9,26 @@ bar:
 
 In all three, adding `--no-color` makes the output plain UTF-8 (the `↓`/`↑`
 arrows remain), which is what panels that re-render the string expect. When
-stdout is not a terminal, plain `flow` with no flags also falls back to the
+stdout is not a terminal, plain `riptide` with no flags also falls back to the
 tiny line, so a bare invocation in a script never emits escape codes.
 
 ## tmux
 
 ```sh
-set -g status-right "#(flow --tiny --no-color)"
+set -g status-right "#(riptide --tiny --no-color)"
 ```
 
 Fixed width, so the status bar never reflows:
 
 ```sh
-set -g status-right '#(flow --format "{{.Down}} / {{.Up}}" --width 28 --no-color)'
+set -g status-right '#(riptide --format "{{.Down}} / {{.Up}}" --width 28 --no-color)'
 ```
 
 ## polybar
 
 ```ini
-modules-right += flow
-flow = flow --format '{{.Down}} ↓  {{.Up}} ↑' --no-color
+modules-right += riptide
+riptide = riptide --format '{{.Down}} ↓  {{.Up}} ↑' --no-color
 ```
 
 One shot per poll. (`--json-stream` never exits, so it is for pipes, not
@@ -39,8 +39,8 @@ poll-based modules.)
 ```json
 {
   "modules-right": {
-    "custom/flow": {
-      "exec": "flow --format '{{.Down}} ↓ {{.Up}} ↑' --no-color",
+    "custom/riptide": {
+      "exec": "riptide --format '{{.Down}} ↓ {{.Up}} ↑' --no-color",
       "interval": 1
     }
   }
@@ -50,16 +50,16 @@ poll-based modules.)
 ## sketchybar
 
 ```bash
-sketchybar --add item flow right \
-  --set flow script="flow --format '↓ {{.Down}}  ↑ {{.Up}}' --no-color" \
+sketchybar --add item riptide right \
+  --set riptide script="riptide --format '↓ {{.Down}}  ↑ {{.Up}}' --no-color" \
                update_freq=2
 ```
 
 ## i3blocks
 
 ```ini
-[flow]
-command=flow --format 'net ↓{{.Down}} ↑{{.Up}}' --no-color
+[riptide]
+command=riptide --format 'net ↓{{.Down}} ↑{{.Up}}' --no-color
 interval=2
 ```
 
@@ -68,7 +68,7 @@ interval=2
 `--format` takes a Go `text/template` string. It is compiled before the
 first sample: a syntax error or unknown function exits with code 2
 immediately, before anything is sampled. Without `--json-stream`, one
-line is printed and flow exits; add `--json-stream` alongside `--format`
+line is printed and riptide exits; add `--json-stream` alongside `--format`
 to keep printing one rendered line per sample (transient read errors go
 to stderr and the loop continues).
 
@@ -103,7 +103,7 @@ cells, combining marks none, ANSI escapes none.
 Worked example, status-bar style with a sparkline:
 
 ```sh
-flow --format '↓{{.Down}} {{spark .DownSamples}} ↑{{.Up}}' --width 32 --no-color
+riptide --format '↓{{.Down}} {{spark .DownSamples}} ↑{{.Up}}' --width 32 --no-color
 ```
 
 ## Notes

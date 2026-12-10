@@ -1,5 +1,5 @@
 // go.mod
-module github.com/programmersd21/flow
+module github.com/PR0M4XIMUS/riptide
 
 go 1.26.3
 

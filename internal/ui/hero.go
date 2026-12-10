@@ -8,8 +8,8 @@ import (
 
 	"charm.land/lipgloss/v2"
 
-	"github.com/programmersd21/flow/internal/render"
-	"github.com/programmersd21/flow/internal/theme"
+	"github.com/PR0M4XIMUS/riptide/internal/render"
+	"github.com/PR0M4XIMUS/riptide/internal/theme"
 )
 
 func heroHalfRows(termH int) int {
@@ -493,7 +493,7 @@ func renderHeroStats(m Model, width int) string {
 }
 
 func renderHeroHeader(m Model, width int) string {
-	left := theme.Title().Render("flow") + " " + theme.Dim().Render(versionLabel())
+	left := theme.Title().Render("riptide") + " " + theme.Dim().Render(versionLabel())
 
 	sep := theme.TextDim().Render(" · ")
 	parts := make([]string, 0, 4)

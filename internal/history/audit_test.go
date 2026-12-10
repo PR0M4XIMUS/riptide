@@ -9,8 +9,8 @@ import (
 
 func TestLoadRejectsTrailingData(t *testing.T) {
 	dir := t.TempDir()
-	t.Setenv("FLOW_DATA", filepath.Dir(dir))
-	path := filepath.Join(dir, "flow", "stats.json")
+	t.Setenv("RIPTIDE_DATA", filepath.Dir(dir))
+	path := filepath.Join(dir, "riptide", "stats.json")
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -29,7 +29,7 @@ func TestLoadRejectsTrailingData(t *testing.T) {
 
 func TestSaveMergesConcurrentInstances(t *testing.T) {
 	dir := t.TempDir()
-	t.Setenv("FLOW_DATA", filepath.Dir(dir))
+	t.Setenv("RIPTIDE_DATA", filepath.Dir(dir))
 
 	a := NewTracker()
 	_ = a.Load()

@@ -25,7 +25,7 @@ type statsData struct {
 }
 
 func statsPath() (string, error) {
-	base := os.Getenv("FLOW_DATA")
+	base := os.Getenv("RIPTIDE_DATA")
 	if base == "" {
 		var err error
 		base, err = os.UserConfigDir()
@@ -37,7 +37,7 @@ func statsPath() (string, error) {
 			base = filepath.Join(home, ".config")
 		}
 	}
-	return filepath.Join(base, "flow", "stats.json"), nil
+	return filepath.Join(base, "riptide", "stats.json"), nil
 }
 
 func Reset() error {

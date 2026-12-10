@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/programmersd21/flow/internal/config"
-	"github.com/programmersd21/flow/internal/history"
-	"github.com/programmersd21/flow/internal/theme"
+	"github.com/PR0M4XIMUS/riptide/internal/config"
+	"github.com/PR0M4XIMUS/riptide/internal/history"
+	"github.com/PR0M4XIMUS/riptide/internal/theme"
 )
 
 var updateGolden = flag.Bool("update-golden", false, "rewrite golden frame files")

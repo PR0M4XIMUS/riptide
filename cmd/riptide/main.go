@@ -17,13 +17,13 @@ import (
 
 	"github.com/charmbracelet/colorprofile"
 
-	"github.com/programmersd21/flow/internal/collector"
-	"github.com/programmersd21/flow/internal/config"
-	"github.com/programmersd21/flow/internal/format"
-	"github.com/programmersd21/flow/internal/history"
-	"github.com/programmersd21/flow/internal/sampler"
-	"github.com/programmersd21/flow/internal/theme"
-	"github.com/programmersd21/flow/internal/ui"
+	"github.com/PR0M4XIMUS/riptide/internal/collector"
+	"github.com/PR0M4XIMUS/riptide/internal/config"
+	"github.com/PR0M4XIMUS/riptide/internal/format"
+	"github.com/PR0M4XIMUS/riptide/internal/history"
+	"github.com/PR0M4XIMUS/riptide/internal/sampler"
+	"github.com/PR0M4XIMUS/riptide/internal/theme"
+	"github.com/PR0M4XIMUS/riptide/internal/ui"
 )
 
 var version = "dev"
@@ -65,54 +65,54 @@ func main() {
 	flagVersion := flag.Bool("version", false, "print version and exit")
 
 	flag.Usage = func() {
-		fmt.Fprintf(os.Stderr, "flow - See your network breathe.\n\n")
-		fmt.Fprintf(os.Stderr, "Usage:\n  flow [flags]\n\nFlags:\n")
+		fmt.Fprintf(os.Stderr, "riptide - See your network breathe.\n\n")
+		fmt.Fprintf(os.Stderr, "Usage:\n  riptide [flags]\n\nFlags:\n")
 		flag.PrintDefaults()
 	}
 	flag.Parse()
 
 	if *flagVersion {
-		fmt.Println("flow", buildVersion())
+		fmt.Println("riptide", buildVersion())
 		return
 	}
 
 	if *flagResetHistory {
 		if err := history.Reset(); err != nil {
-			fmt.Fprintf(os.Stderr, "flow: reset history: %v\n", err)
+			fmt.Fprintf(os.Stderr, "riptide: reset history: %v\n", err)
 			os.Exit(1)
 		}
-		fmt.Println("flow: history cleared")
+		fmt.Println("riptide: history cleared")
 		return
 	}
 
 	switch *flagView {
 	case "", "hero", "compact", "mini", "tiny":
 	default:
-		fmt.Fprintf(os.Stderr, "flow: --view %q unknown; using configured view\n", *flagView)
+		fmt.Fprintf(os.Stderr, "riptide: --view %q unknown; using configured view\n", *flagView)
 		*flagView = ""
 	}
 	switch *flagWindow {
 	case "", "1m", "5m", "15m", "1h", "24h":
 	default:
-		fmt.Fprintf(os.Stderr, "flow: --window %q unknown; using configured window\n", *flagWindow)
+		fmt.Fprintf(os.Stderr, "riptide: --window %q unknown; using configured window\n", *flagWindow)
 		*flagWindow = ""
 	}
 	if *flagWidth < 0 {
-		fmt.Fprintf(os.Stderr, "flow: --width %d invalid; ignoring\n", *flagWidth)
+		fmt.Fprintf(os.Stderr, "riptide: --width %d invalid; ignoring\n", *flagWidth)
 		*flagWidth = 0
 	} else if *flagWidth > 10000 {
-		fmt.Fprintf(os.Stderr, "flow: --width %d too large; using 10000\n", *flagWidth)
+		fmt.Fprintf(os.Stderr, "riptide: --width %d too large; using 10000\n", *flagWidth)
 		*flagWidth = 10000
 	}
 
 	cfg, err := config.Load()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "flow: config error: %v\n", err)
+		fmt.Fprintf(os.Stderr, "riptide: config error: %v\n", err)
 
 	}
 
 	for _, w := range cfg.Warnings() {
-		fmt.Fprintf(os.Stderr, "flow: config: %s\n", w)
+		fmt.Fprintf(os.Stderr, "riptide: config: %s\n", w)
 	}
 
 	persistCfg := cfg
@@ -124,10 +124,10 @@ func main() {
 
 		switch {
 		case *flagRefresh < 10*time.Millisecond:
-			fmt.Fprintf(os.Stderr, "flow: --refresh %s too small; using 10ms\n", *flagRefresh)
+			fmt.Fprintf(os.Stderr, "riptide: --refresh %s too small; using 10ms\n", *flagRefresh)
 			*flagRefresh = 10 * time.Millisecond
 		case *flagRefresh > time.Minute:
-			fmt.Fprintf(os.Stderr, "flow: --refresh %s too large; using 1m\n", *flagRefresh)
+			fmt.Fprintf(os.Stderr, "riptide: --refresh %s too large; using 1m\n", *flagRefresh)
 			*flagRefresh = time.Minute
 		}
 		cfg.Refresh = config.NewDuration(*flagRefresh)
@@ -157,7 +157,7 @@ func main() {
 
 	if *flagTheme != "" {
 		if !theme.IsKnownTheme(*flagTheme) {
-			fmt.Fprintf(os.Stderr, "flow: --theme %q unknown; using %s\n", *flagTheme, cfg.Theme)
+			fmt.Fprintf(os.Stderr, "riptide: --theme %q unknown; using %s\n", *flagTheme, cfg.Theme)
 		} else {
 			cfg.Theme = *flagTheme
 			theme.SetTheme(*flagTheme)
@@ -238,7 +238,7 @@ func main() {
 		case "1m", "5m", "15m", "1h", "24h":
 			model = model.WithWindow(*flagWindow)
 		default:
-			fmt.Fprintf(os.Stderr, "flow: --window %q unknown; using %s\n", *flagWindow, cfg.Graph.Window)
+			fmt.Fprintf(os.Stderr, "riptide: --window %q unknown; using %s\n", *flagWindow, cfg.Graph.Window)
 		}
 	}
 
@@ -250,11 +250,11 @@ func main() {
 	p := tea.NewProgram(model, opts...)
 	m, err := p.Run()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "flow: %v\n", err)
+		fmt.Fprintf(os.Stderr, "riptide: %v\n", err)
 		os.Exit(1)
 	}
 	if finalModel, ok := m.(ui.Model); ok && finalModel.Err() != nil {
-		fmt.Fprintf(os.Stderr, "flow: %v\n", finalModel.Err())
+		fmt.Fprintf(os.Stderr, "riptide: %v\n", finalModel.Err())
 		os.Exit(1)
 	}
 }
@@ -361,7 +361,7 @@ func runJSONStream(smp *sampler.Sampler, bits bool, refresh time.Duration) {
 	prevDown, prevUp := s1.DownTotal, s1.UpTotal
 	for s := range smp.Out {
 		if s.Err != nil {
-			fmt.Fprintf(os.Stderr, "flow: transient read error: %v\n", s.Err)
+			fmt.Fprintf(os.Stderr, "riptide: transient read error: %v\n", s.Err)
 			continue
 		}
 		tr.RecordBytesFor(s.Interface, s.DownBps, s.UpBps,
@@ -424,7 +424,7 @@ func awaitSample(smp *sampler.Sampler, timeout time.Duration) (sampler.Sample, e
 }
 
 func fatalSample(err error) {
-	fmt.Fprintf(os.Stderr, "flow: %v\n", err)
+	fmt.Fprintf(os.Stderr, "riptide: %v\n", err)
 	os.Exit(1)
 }
 
@@ -474,7 +474,7 @@ func runFormat(smp *sampler.Sampler, tmplStr string, stream bool, width int, bit
 
 	tmpl, err := format.Compile(tmplStr)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "flow: template error: %v\n", err)
+		fmt.Fprintf(os.Stderr, "riptide: template error: %v\n", err)
 		os.Exit(2)
 	}
 
@@ -520,7 +520,7 @@ func runFormat(smp *sampler.Sampler, tmplStr string, stream bool, width int, bit
 		}
 		out, err := format.Render(tmpl, data)
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "flow: template error: %v\n", err)
+			fmt.Fprintf(os.Stderr, "riptide: template error: %v\n", err)
 			os.Exit(2)
 		}
 		if width > 0 {
@@ -543,7 +543,7 @@ func runFormat(smp *sampler.Sampler, tmplStr string, stream bool, width int, bit
 
 	for s := range smp.Out {
 		if s.Err != nil {
-			fmt.Fprintf(os.Stderr, "flow: transient read error: %v\n", s.Err)
+			fmt.Fprintf(os.Stderr, "riptide: transient read error: %v\n", s.Err)
 			continue
 		}
 		emit(s)

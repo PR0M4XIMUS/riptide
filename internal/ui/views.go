@@ -8,8 +8,8 @@ import (
 	"time"
 
 	"charm.land/lipgloss/v2"
-	"github.com/programmersd21/flow/internal/sparkline"
-	"github.com/programmersd21/flow/internal/theme"
+	"github.com/PR0M4XIMUS/riptide/internal/sparkline"
+	"github.com/PR0M4XIMUS/riptide/internal/theme"
 )
 
 const (
@@ -153,7 +153,7 @@ func versionLabel() string {
 }
 
 func TitleRow() string {
-	name := theme.Title().Render("flow")
+	name := theme.Title().Render("riptide")
 	version := theme.Dim().Render(versionLabel())
 	return name + "  " + version
 }
@@ -481,7 +481,7 @@ func renderHelp(m Model) string {
 	}
 	body := helpBodyRows(w)
 
-	title := theme.Title().Bold(true).Render("flow") + "  " + theme.Dim().Render("keyboard shortcuts")
+	title := theme.Title().Bold(true).Render("riptide") + "  " + theme.Dim().Render("keyboard shortcuts")
 
 	visible := helpVisibleRows(m)
 	if visible > len(body) {

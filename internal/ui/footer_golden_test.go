@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/programmersd21/flow/internal/history"
-	"github.com/programmersd21/flow/internal/theme"
+	"github.com/PR0M4XIMUS/riptide/internal/history"
+	"github.com/PR0M4XIMUS/riptide/internal/theme"
 )
 
 func TestFooterGoldenContract(t *testing.T) {

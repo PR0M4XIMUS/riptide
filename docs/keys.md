@@ -1,6 +1,6 @@
 # keyboard reference
 
-Every binding in flow, grouped by where it applies. All keys work on the
+Every binding in riptide, grouped by where it applies. All keys work on the
 dashboard unless stated otherwise. Overlays keep keyboard focus: while one
 is open, dashboard shortcuts do not fire behind it. `esc` or `q` closes an
 overlay and returns to the dashboard. `ctrl+c` quits from every screen,
@@ -67,7 +67,7 @@ written to your config file immediately.
 | key | action |
 | :-: | ------ |
 | `esc` / `q` | close the overlay (in the theme picker: cancel and revert the preview) |
-| `ctrl+c` | quit flow entirely |
+| `ctrl+c` | quit riptide entirely |
 | `h` | hide or restore chrome (works inside overlays too) |
 
 ### help (`?`)

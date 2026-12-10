@@ -1,14 +1,14 @@
 package ui
 
 import (
-	"github.com/programmersd21/flow/internal/sampler"
+	"github.com/PR0M4XIMUS/riptide/internal/sampler"
 	"testing"
 	"time"
 
-	"github.com/programmersd21/flow/internal/config"
-	"github.com/programmersd21/flow/internal/history"
-	"github.com/programmersd21/flow/internal/render"
-	"github.com/programmersd21/flow/internal/theme"
+	"github.com/PR0M4XIMUS/riptide/internal/config"
+	"github.com/PR0M4XIMUS/riptide/internal/history"
+	"github.com/PR0M4XIMUS/riptide/internal/render"
+	"github.com/PR0M4XIMUS/riptide/internal/theme"
 )
 
 func newTestModel(t testing.TB, w, h int) Model {

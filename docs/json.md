@@ -1,6 +1,6 @@
 # JSON output
 
-`flow` exposes two machine-readable modes. Both emit exactly the same
+`riptide` exposes two machine-readable modes. Both emit exactly the same
 schema, and the schema is stable: field names, types, and units do not
 change within a major version. Fields may be added; existing fields are
 never removed or repurposed.
@@ -87,7 +87,7 @@ One-shot modes (`--once --json` included) are all-or-nothing:
 `--json-stream` behaves differently by design:
 
 - Transient read failures are reported on stderr
-  (`flow: transient read error: ...`) and the stream continues with the
+  (`riptide: transient read error: ...`) and the stream continues with the
   next sample. Every stdout line stays one clean JSON object.
 - The stream runs until interrupted (for example `ctrl+c` or SIGTERM) or a
   write to stdout fails, in which case it stops with a note on stderr.
@@ -99,16 +99,16 @@ document"; every line either parses as the full schema or does not exist.
 
 ```sh
 # current rate, as a number
-flow --once --json | jq -r '.download_bytes_per_second'
+riptide --once --json | jq -r '.download_bytes_per_second'
 
 # bits instead of bytes in the human strings
-flow --once --json --bits | jq -r '.download_human'
+riptide --once --json --bits | jq -r '.download_human'
 
 # a specific interface
-flow --once --json --interface wlan0 | jq -r '.interface'
+riptide --once --json --interface wlan0 | jq -r '.interface'
 
 # follow the stream, showing only the interesting fields
-flow --json-stream | jq -r '"\(.timestamp) \(.download_bps)"'
+riptide --json-stream | jq -r '"\(.timestamp) \(.download_bps)"'
 ```
 
 Sampling cadence follows `--refresh` (default 100ms from config). Slow

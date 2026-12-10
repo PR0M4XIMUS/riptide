@@ -12,7 +12,7 @@ import (
 
 	"github.com/BurntSushi/toml"
 
-	"github.com/programmersd21/flow/internal/theme"
+	"github.com/PR0M4XIMUS/riptide/internal/theme"
 )
 
 type UIConfig struct {
@@ -146,7 +146,7 @@ func Load() (Config, error) {
 	if _, err := os.Stat(path); errors.Is(err, os.ErrNotExist) {
 		if err2 := writeFile(path, cfg); err2 != nil {
 
-			fmt.Fprintf(os.Stderr, "flow: could not create config file: %v\n", err2)
+			fmt.Fprintf(os.Stderr, "riptide: could not create config file: %v\n", err2)
 		}
 		return cfg, nil
 	}
@@ -282,17 +282,17 @@ func (c *Config) validate() error {
 		c.History = 262144
 	}
 	if c.UI.Mirrored != nil && !*c.UI.Mirrored {
-		warn("ui.mirrored is reserved and not used by flow; the value is kept but has no effect")
+		warn("ui.mirrored is reserved and not used by riptide; the value is kept but has no effect")
 	}
 	if (c.UI.Glow != nil && !*c.UI.Glow) || (c.UI.Ripple != nil && !*c.UI.Ripple) {
-		warn("ui.glow and ui.ripple are reserved and not used by flow; the values are kept but have no effect")
+		warn("ui.glow and ui.ripple are reserved and not used by riptide; the values are kept but have no effect")
 	}
 
 	if c.GeoIP.DBPath != "" {
-		warn("geoip.db_path is reserved and not used by flow; the value is kept but has no effect")
+		warn("geoip.db_path is reserved and not used by riptide; the value is kept but has no effect")
 	}
 	if c.Processes.ResolveDNS {
-		warn("processes.resolve_dns is reserved and not used by flow; the value is kept but has no effect")
+		warn("processes.resolve_dns is reserved and not used by riptide; the value is kept but has no effect")
 	}
 	c.Graph.Window = strings.ToLower(strings.TrimSpace(c.Graph.Window))
 	if _, ok := parseWindowSeconds(c.Graph.Window); !ok {
@@ -429,7 +429,7 @@ func (c Config) LatencyTargets() []string {
 }
 
 func configPath() (string, error) {
-	if p := os.Getenv("FLOW_CONFIG"); p != "" {
+	if p := os.Getenv("RIPTIDE_CONFIG"); p != "" {
 		return p, nil
 	}
 	base, err := os.UserConfigDir()
@@ -443,7 +443,7 @@ func configPath() (string, error) {
 			base = filepath.Join(home, ".config")
 		}
 	}
-	return filepath.Join(base, "flow", "config.toml"), nil
+	return filepath.Join(base, "riptide", "config.toml"), nil
 }
 
 func Save(cfg Config) error {

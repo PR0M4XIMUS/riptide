@@ -1,12 +1,12 @@
 # architecture
 
-How flow is put together: one sampling goroutine, one Bubble Tea program,
+How riptide is put together: one sampling goroutine, one Bubble Tea program,
 and small single-purpose packages between them.
 
 ## package layout
 
 ```text
-cmd/flow/            flag parsing, one-shot modes, process wiring
+cmd/riptide/            flag parsing, one-shot modes, process wiring
 internal/
   animate/           spring dynamics for value animation
   collector/         per-OS interface counters and auto-selection
@@ -25,9 +25,9 @@ internal/
 
 `ui` composes `render` and `theme`. `render` imports nothing from Bubble
 Tea or Lip Gloss, which is what makes it unit-testable and benchmarkable in
-isolation. `cmd/flow` is the only entry point; everything else is internal.
+isolation. `cmd/riptide` is the only entry point; everything else is internal.
 
-## data flow
+## data riptide
 
 ```text
 collector ──► sampler ──► Sample{DownBps, UpBps, DownTotal, UpTotal} ──► ui.Model
@@ -213,7 +213,7 @@ restarts are.
 make check      # gofmt check, go vet, golangci-lint, go test, race, build
 make test       # go test ./...
 make smoke      # build, then exercise the real binary's CLI modes
-make build      # build ./bin/flow
+make build      # build ./bin/riptide
 make bench      # sampler and view benchmarks
 make fuzz       # short fuzz runs (hero layout, split numbers, truncate)
 

@@ -13,16 +13,16 @@ import (
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
 
-	"github.com/programmersd21/flow/internal/animate"
-	"github.com/programmersd21/flow/internal/collector"
-	"github.com/programmersd21/flow/internal/config"
-	"github.com/programmersd21/flow/internal/history"
-	"github.com/programmersd21/flow/internal/ping"
-	"github.com/programmersd21/flow/internal/ports"
-	"github.com/programmersd21/flow/internal/processes"
-	"github.com/programmersd21/flow/internal/render"
-	"github.com/programmersd21/flow/internal/sampler"
-	"github.com/programmersd21/flow/internal/theme"
+	"github.com/PR0M4XIMUS/riptide/internal/animate"
+	"github.com/PR0M4XIMUS/riptide/internal/collector"
+	"github.com/PR0M4XIMUS/riptide/internal/config"
+	"github.com/PR0M4XIMUS/riptide/internal/history"
+	"github.com/PR0M4XIMUS/riptide/internal/ping"
+	"github.com/PR0M4XIMUS/riptide/internal/ports"
+	"github.com/PR0M4XIMUS/riptide/internal/processes"
+	"github.com/PR0M4XIMUS/riptide/internal/render"
+	"github.com/PR0M4XIMUS/riptide/internal/sampler"
+	"github.com/PR0M4XIMUS/riptide/internal/theme"
 )
 
 type tickMsg struct{}
@@ -310,11 +310,11 @@ func New(
 
 	theme.SetTheme(cfg.Theme)
 
-	noAnim := !cfg.AnimationsEnabled() || os.Getenv("FLOW_REDUCE_MOTION") == "1"
+	noAnim := !cfg.AnimationsEnabled() || os.Getenv("RIPTIDE_REDUCE_MOTION") == "1"
 
 	glyphSet := render.ParseGlyphSet(cfg.UI.Glyphs)
-	if os.Getenv("FLOW_GLYPHS") != "" {
-		glyphSet = render.ParseGlyphSet(os.Getenv("FLOW_GLYPHS"))
+	if os.Getenv("RIPTIDE_GLYPHS") != "" {
+		glyphSet = render.ParseGlyphSet(os.Getenv("RIPTIDE_GLYPHS"))
 	}
 	colorCap := render.DetectColorCap(cfg.NoColor)
 
@@ -952,13 +952,13 @@ func (m Model) handleKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 			}
 		}
 	case key.Matches(msg, m.keys.Repo):
-		m.openLink("https://github.com/programmersd21/flow")
+		m.openLink("https://github.com/PR0M4XIMUS/riptide")
 
 	case key.Matches(msg, m.keys.Issues):
-		m.openLink("https://github.com/programmersd21/flow/issues")
+		m.openLink("https://github.com/PR0M4XIMUS/riptide/issues")
 
 	case key.Matches(msg, m.keys.Discussions):
-		m.openLink("https://github.com/programmersd21/flow/discussions")
+		m.openLink("https://github.com/PR0M4XIMUS/riptide/discussions")
 
 	case key.Matches(msg, m.keys.Donate):
 		m.openLink("https://github.com/sponsors/programmersd21")

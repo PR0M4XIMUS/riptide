@@ -1,40 +1,40 @@
 # configuration reference
 
-flow reads `config.toml`, creates it with commented defaults on first run,
+riptide reads `config.toml`, creates it with commented defaults on first run,
 and rewrites it when you change settings in the UI (theme picker, settings
 menu). Every key is optional: values you delete fall back to the defaults
 below. Invalid values are clamped back to a default and reported as a
-warning on stderr (`flow: config: ...`); they never crash the program.
+warning on stderr (`riptide: config: ...`); they never crash the program.
 Unknown keys produce the same warning and are otherwise ignored.
 
 Precedence, highest first: CLI flags, then config file, then built-in
-defaults. Environment variables do not set config keys; the handful flow
+defaults. Environment variables do not set config keys; the handful riptide
 consults are listed under [Locations](#locations) and act as runtime
-overrides (for example `FLOW_GLYPHS` beats `[ui] glyphs`).
+overrides (for example `RIPTIDE_GLYPHS` beats `[ui] glyphs`).
 
 ## Locations
 
 | platform | config | daily totals | custom themes |
 |:--|:--|:--|:--|
-| Linux | `~/.config/flow/config.toml` | `~/.config/flow/stats.json` | `~/.config/flow/themes/*.toml` |
-| macOS | `~/Library/Application Support/flow/config.toml` | same directory | same directory |
-| Windows | `%APPDATA%\flow\config.toml` | same directory | same directory |
+| Linux | `~/.config/riptide/config.toml` | `~/.config/riptide/stats.json` | `~/.config/riptide/themes/*.toml` |
+| macOS | `~/Library/Application Support/riptide/config.toml` | same directory | same directory |
+| Windows | `%APPDATA%\riptide\config.toml` | same directory | same directory |
 
 On Linux the base follows `XDG_CONFIG_HOME` when set. Two environment
 variables override locations outright:
 
 | variable | effect |
 |:--|:--|
-| `FLOW_CONFIG` | path of the config file to read and write |
-| `FLOW_DATA` | directory under which `flow/stats.json` is stored |
+| `RIPTIDE_CONFIG` | path of the config file to read and write |
+| `RIPTIDE_DATA` | directory under which `riptide/stats.json` is stored |
 
-Other environment variables flow consults:
+Other environment variables riptide consults:
 
 | variable | effect |
 |:--|:--|
 | `NO_COLOR` | any value disables color output (same as `--no-color`) |
-| `FLOW_REDUCE_MOTION=1` | disables animation, like `--no-anim` |
-| `FLOW_GLYPHS` | `braille`, `blocks`, or `ascii`; overrides `[ui] glyphs` |
+| `RIPTIDE_REDUCE_MOTION=1` | disables animation, like `--no-anim` |
+| `RIPTIDE_GLYPHS` | `braille`, `blocks`, or `ascii`; overrides `[ui] glyphs` |
 | `XDG_PICTURES_DIR` | snapshot export directory when `[export] dir` is empty |
 | `TERM=dumb` | disables color escapes entirely |
 | `COLORTERM=truecolor`/`24bit`, `TERM` containing `256color` | selects truecolor / 256-color rendering |

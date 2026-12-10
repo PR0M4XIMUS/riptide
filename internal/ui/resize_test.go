@@ -9,7 +9,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 
-	"github.com/programmersd21/flow/internal/history"
+	"github.com/PR0M4XIMUS/riptide/internal/history"
 )
 
 func TestCompactViewRendersMinimalRows(t *testing.T) {

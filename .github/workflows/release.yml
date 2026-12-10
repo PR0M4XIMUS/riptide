@@ -59,7 +59,7 @@ jobs:
           set -euo pipefail
           if [[ -z "${HOMEBREW_TAP_TOKEN}" ]]; then
             printf 'error: HOMEBREW_TAP_TOKEN is not set; the Homebrew tap cannot be updated.\n' >&2
-            printf 'Add a fine-grained token with Contents: read/write on programmersd21/homebrew-flow.\n' >&2
+            printf 'Add a fine-grained token with Contents: read/write on programmersd21/homebrew-riptide.\n' >&2
             exit 1
           fi
 
@@ -118,7 +118,7 @@ jobs:
           # re-publishing the GitHub release.
           if gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
             printf 'error: release %s already exists; refusing to overwrite its assets\n' "$TAG" >&2
-            printf 'If the Homebrew tap is stale, fix Formula/flow.rb in programmersd21/homebrew-flow directly.\n' >&2
+            printf 'If the Homebrew tap is stale, fix Formula/riptide.rb in programmersd21/homebrew-riptide directly.\n' >&2
             exit 1
           fi
 

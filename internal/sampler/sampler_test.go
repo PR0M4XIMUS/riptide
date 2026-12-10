@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/programmersd21/flow/internal/collector"
+	"github.com/PR0M4XIMUS/riptide/internal/collector"
 )
 
 type counterReader struct {

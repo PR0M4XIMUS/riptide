@@ -1,4 +1,4 @@
-<h1 align="center">flow</h1>
+<h1 align="center">riptide</h1>
 
 <p align="center">
   <strong>see ur network breathe</strong><br>
@@ -6,14 +6,14 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo.gif" alt="flow terminal demo: hero view with live traffic, compact mode, theme preview, settings menu, open ports, and a JSON snapshot" width="920">
+  <img src="assets/demo.gif" alt="riptide terminal demo: hero view with live traffic, compact mode, theme preview, settings menu, open ports, and a JSON snapshot" width="920">
 </p>
 
 <p align="center">
-  <a href="https://github.com/programmersd21/flow/releases/latest"><img src="https://img.shields.io/github/v/release/programmersd21/flow?style=for-the-badge&logo=github&logoColor=white&labelColor=334a45&color=5ebfd1" alt="latest release"></a>
-  <a href="https://github.com/programmersd21/flow/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/programmersd21/flow/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=ci&color=69c49b&labelColor=334a45" alt="CI status"></a>
+  <a href="https://github.com/PR0M4XIMUS/riptide/releases/latest"><img src="https://img.shields.io/github/v/release/PR0M4XIMUS/riptide?style=for-the-badge&logo=github&logoColor=white&labelColor=334a45&color=5ebfd1" alt="latest release"></a>
+  <a href="https://github.com/PR0M4XIMUS/riptide/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/PR0M4XIMUS/riptide/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=ci&color=69c49b&labelColor=334a45" alt="CI status"></a>
   <img src="https://img.shields.io/badge/go-1.26.0+-a6d189?style=for-the-badge&logo=go&logoColor=white&labelColor=334a45" alt="requires Go 1.26.0 or later">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/programmersd21/flow?style=for-the-badge&logo=opensourceinitiative&logoColor=white&labelColor=334a45&color=a6d189" alt="MIT license"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/PR0M4XIMUS/riptide?style=for-the-badge&logo=opensourceinitiative&logoColor=white&labelColor=334a45&color=a6d189" alt="MIT license"></a>
 </p>
 
 <p align="center">
@@ -53,20 +53,20 @@
 
 ## Introduction
 
-flow watches your network traffic and draws it as a mirrored waveform:
+riptide watches your network traffic and draws it as a mirrored waveform:
 download above a center axis, upload below it. Big numbers show the current
 rate, peaks, and the day's totals. Latency, processes by connection count, and your
 open ports are one keypress away.
 
 Most network monitors answer "how much traffic?"
 
-flow is interested in the
+riptide is interested in the
 shape of the traffic. A flat line, a sawtooth of retransmits, a burst that
-arrives every minute: you can see those at a glance, which makes flow handy
+arrives every minute: you can see those at a glance, which makes riptide handy
 when something on your network feels off and you want to watch it happen
 without opening a packet capture.
 
-flow is built for three situations:
+riptide is built for three situations:
 
 - **Watching a link behave.** Throughput tests, VPN weirdness, a device that
   saturates the connection at odd hours.
@@ -81,34 +81,34 @@ file, and the whole interface is keyboard driven.
 
 ## Showcase
 
-The default palette is `atelier`. Press `t` inside flow to preview all 18
+The default palette is `atelier`. Press `t` inside riptide to preview all 18
 built-in themes live, or drop a custom TOML theme into your config directory
 (see [Themes and configuration](#themes-and-configuration)).
 
 | theme | preview |
 |:--:|:--|
-| catppuccin | ![flow with the catppuccin theme](assets/catppuccin.png) |
-| everforest | ![flow with the everforest theme](assets/everforest.png) |
-| nord | ![flow with the nord theme](assets/nord.png) |
+| catppuccin | ![riptide with the catppuccin theme](assets/catppuccin.png) |
+| everforest | ![riptide with the everforest theme](assets/everforest.png) |
+| nord | ![riptide with the nord theme](assets/nord.png) |
 
 ### Inside the TUI
 
 **settings menu (`o`):** every toggle saved to your config as you go:
 
 <p align="center">
-  <img src="assets/settings.png" alt="flow settings menu with big-digit shading, waveform shading, gridlines, reduced motion, bits/bytes, and ping toggles" width="640">
+  <img src="assets/settings.png" alt="riptide settings menu with big-digit shading, waveform shading, gridlines, reduced motion, bits/bytes, and ping toggles" width="640">
 </p>
 
 **theme picker (`t`):** live preview as you move, `enter` applies:
 
 <p align="center">
-  <img src="assets/themes.png" alt="flow theme picker listing all 21 built-in themes with download and upload color swatches" width="640">
+  <img src="assets/themes.png" alt="riptide theme picker listing all 21 built-in themes with download and upload color swatches" width="640">
 </p>
 
 **open ports (`l`):** listening TCP and bound/connected UDP, here filtered to port 5353:
 
 <p align="center">
-  <img src="assets/ports.png" alt="flow open ports overlay filtered to port 5353 showing protocol, address, state, scope, and owning process" width="640">
+  <img src="assets/ports.png" alt="riptide open ports overlay filtered to port 5353 showing protocol, address, state, scope, and owning process" width="640">
 </p>
 
 ## Features
@@ -141,7 +141,7 @@ built-in themes live, or drop a custom TOML theme into your config directory
 - `i` cycles interfaces. `I` shows details: addresses, hardware address,
   link state, and MTU.
 - `n` lists processes by open TCP connection count, most connections first.
-  Counts are connections, not bandwidth: flow cannot attribute bytes to a
+  Counts are connections, not bandwidth: riptide cannot attribute bytes to a
   process on its platforms, so this ranks socket activity, not traffic.
   Listening sockets belong to the ports view (`l`) and don't count here.
   `r` reloads; failures are reported instead of failing silently.
@@ -164,13 +164,13 @@ built-in themes live, or drop a custom TOML theme into your config directory
 
 - Session peaks and daily totals, persisted to `stats.json` and restored on
   the next launch. Totals accumulate from non-overlapping counter deltas
-  observed while flow is running, attributed per interface and summed for
+  observed while riptide is running, attributed per interface and summed for
   display, so dropped display samples, interface switches, and pauses do
-  not lose or double-count traffic. Traffic that flows while flow is not
+  not lose or double-count traffic. Traffic that flows while riptide is not
   running is not counted: OS lifetime counters reset on reboot and their
   interface identities are not stable enough to reconstruct downtime
   honestly.
-- `r` twice resets peaks and totals. `flow --reset-history` clears the
+- `r` twice resets peaks and totals. `riptide --reset-history` clears the
   persisted file from the command line.
 
 ### Customization
@@ -190,18 +190,18 @@ built-in themes live, or drop a custom TOML theme into your config directory
   `--json-stream` continuous JSON Lines.
 - `--format` template engine with fixed-width output (`--width`) for status
   bars: fields, `rate`/`bytes`/`bits`/`pad`/`color`/`spark` functions.
-- When stdout is not a terminal, flow prints one plain status line instead
+- When stdout is not a terminal, riptide prints one plain status line instead
   of starting the TUI, so pipes never receive escape codes.
 
 ## Quick start
 
 ```sh
-flow
+riptide
 ```
 
 ![demo](assets/hero.png)
 
-That is the whole setup. flow creates a config file on first run (see
+That is the whole setup. riptide creates a config file on first run (see
 [Themes and configuration](#themes-and-configuration)) and starts in the
 hero view.
 
@@ -219,68 +219,68 @@ A few first keypresses:
 For scripts and status bars:
 
 ```sh
-flow --once --json                 # one JSON sample, then exit
-flow --json-stream | jq .          # continuous JSON Lines
-flow --tiny --no-color             # one plain line for tmux and friends
-flow --format '{{.Down}} / {{.Up}}' --width 28 --no-color
+riptide --once --json                 # one JSON sample, then exit
+riptide --json-stream | jq .          # continuous JSON Lines
+riptide --tiny --no-color             # one plain line for tmux and friends
+riptide --format '{{.Down}} / {{.Up}}' --width 28 --no-color
 ```
 
 `--theme atelier --window 5m` overrides the theme and time window for one
-run. Run `flow --help` for every flag.
+run. Run `riptide --help` for every flag.
 
 ## Installation
 
-flow needs Go 1.26.0 or later to build from source. Prebuilt binaries need
+riptide needs Go 1.26.0 or later to build from source. Prebuilt binaries need
 nothing but a terminal.
 
 ### Homebrew (macOS and Linux)
 
 ```sh
-brew tap programmersd21/flow
-brew install flow
+brew tap PR0M4XIMUS/riptide
+brew install riptide
 ```
 
 or in one command:
 
 ```sh
-brew install programmersd21/flow/flow
+brew install PR0M4XIMUS/riptide/riptide
 ```
 
-Update with `brew upgrade flow`; remove with `brew uninstall flow`.
+Update with `brew upgrade riptide`; remove with `brew uninstall riptide`.
 
 ### Arch Linux (AUR)
 
 ```sh
-yay -S flow-network-monitor-bin
+yay -S riptide-network-monitor-bin
 ```
 
 The AUR package is maintained outside this repository and may lag the latest
-release. Remove it with `yay -R flow-network-monitor-bin`.
+release. Remove it with `yay -R riptide-network-monitor-bin`.
 
 ### Nix
 
 Try it without installing:
 
 ```sh
-nix run github:programmersd21/flow
+nix run github:PR0M4XIMUS/riptide
 ```
 
 or install it into your profile:
 
 ```sh
-nix profile install github:programmersd21/flow
+nix profile install github:PR0M4XIMUS/riptide
 ```
 
-Update with `nix profile upgrade flow`. The flake also provides
-`nix build .#flow` for a reproducible build.
+Update with `nix profile upgrade riptide`. The flake also provides
+`nix build .#riptide` for a reproducible build.
 
 ### Go
 
 ```sh
-go install github.com/programmersd21/flow/cmd/flow@latest
+go install github.com/PR0M4XIMUS/riptide/cmd/riptide@latest
 ```
 
-This puts `flow` in your Go bin directory (`$(go env GOPATH)/bin`). Make
+This puts `riptide` in your Go bin directory (`$(go env GOPATH)/bin`). Make
 sure that directory is on your `PATH`. Update by re-running the command.
 `--version` reports the module version for these builds.
 
@@ -289,7 +289,7 @@ sure that directory is on your `PATH`. Update by re-running the command.
 Download the latest release for Linux, macOS, or Windows (amd64 and arm64
 archives plus a `checksums.txt` file):
 
-<https://github.com/programmersd21/flow/releases/latest>
+<https://github.com/PR0M4XIMUS/riptide/releases/latest>
 
 Verify the checksum before installing, for example:
 
@@ -297,15 +297,15 @@ Verify the checksum before installing, for example:
 sha256sum -c checksums.txt --ignore-missing
 ```
 
-then unpack the archive and put the `flow` binary on your `PATH`.
+then unpack the archive and put the `riptide` binary on your `PATH`.
 
 ### From source
 
 ```sh
-git clone https://github.com/programmersd21/flow.git
-cd flow
+git clone https://github.com/PR0M4XIMUS/riptide.git
+cd riptide
 make build
-./bin/flow --version
+./bin/riptide --version
 ```
 
 Install the current build with `make install`. It uses `~/.local/bin` when
@@ -333,12 +333,12 @@ Overlays (each keeps keyboard focus until closed with `esc` or `q`):
 | `n` | processes by connections | `r` reloads, keeps previous rows on failure |
 | `l` | open ports | `/` filter, `s` sort, `r` refresh, auto-refresh every 5s |
 
-On narrow or short terminals flow steps down to smaller layouts (and
+On narrow or short terminals riptide steps down to smaller layouts (and
 finally to tiny) instead of overflowing.
 
 <p align="center">
-  <img src="assets/compact.png" alt="flow compact view with dense numeric rates, trends, and peaks" width="460">
-  <img src="assets/mini.png" alt="flow mini view with waveform and one-line rates" width="460">
+  <img src="assets/compact.png" alt="riptide compact view with dense numeric rates, trends, and peaks" width="460">
+  <img src="assets/mini.png" alt="riptide mini view with waveform and one-line rates" width="460">
 </p>
 
 ## Keyboard shortcuts
@@ -368,13 +368,13 @@ for context-dependent behavior.
 | `g` `u` `x` `$`/`v` | open repo, issues, discussions, sponsor page in your browser |
 
 <p align="center">
-  <img src="assets/help.png" alt="flow help overlay listing keyboard shortcuts" width="640">
+  <img src="assets/help.png" alt="riptide help overlay listing keyboard shortcuts" width="640">
 </p>
 
 ## CLI reference
 
-`flow` takes flags only (single or double dash both work, per Go's flag
-package). `flow --help` prints this list.
+`riptide` takes flags only (single or double dash both work, per Go's flag
+package). `riptide --help` prints this list.
 
 | flag | meaning |
 |:--|:--|
@@ -410,8 +410,8 @@ on failure: diagnostics go to stderr.
 A bad interface name is the common case:
 
 ```console
-$ flow --interface doesnotexist --once
-flow: no readable network sample after 3s: collector: interface "doesnotexist" not found
+$ riptide --interface doesnotexist --once
+riptide: no readable network sample after 3s: collector: interface "doesnotexist" not found
 
 available interfaces:
   enp2s0
@@ -465,7 +465,7 @@ previews live; `enter` applies and saves, `esc` reverts. Older configs with
 
 Custom themes are TOML files in the `themes/` subdirectory of your config
 directory. They are reloaded every time the picker opens, so a theme added
-or edited while flow runs appears without a restart:
+or edited while riptide runs appears without a restart:
 
 ```toml
 name = "midnight"
@@ -480,19 +480,19 @@ upload   = ["#7c2d12", "#b45309", "#d6892b", "#f0b45a", "#ffd98a"]
 Gradient stops run axis first, crest last. The complete token list and a
 full example are in [docs/themes.md](docs/themes.md).
 
-flow writes a commented `config.toml` on first run and updates it when you
+riptide writes a commented `config.toml` on first run and updates it when you
 change settings in the UI. Locations follow your platform's config
-convention (`~/.config/flow/config.toml` on Linux,
-`~/Library/Application Support/flow/config.toml` on macOS,
-`%APPDATA%\flow\config.toml` on Windows). Every key is optional; invalid
+convention (`~/.config/riptide/config.toml` on Linux,
+`~/Library/Application Support/riptide/config.toml` on macOS,
+`%APPDATA%\riptide\config.toml` on Windows). Every key is optional; invalid
 values are clamped with a warning on stderr, never a crash. The generated
 file documents each key inline, and [docs/configuration.md](docs/configuration.md)
-is the full reference, including environment overrides (`FLOW_CONFIG`,
-`FLOW_DATA`, `FLOW_REDUCE_MOTION`, `FLOW_GLYPHS`).
+is the full reference, including environment overrides (`RIPTIDE_CONFIG`,
+`RIPTIDE_DATA`, `RIPTIDE_REDUCE_MOTION`, `RIPTIDE_GLYPHS`).
 
 ## Architecture
 
-flow is a single Bubble Tea program fed by one sampling goroutine.
+riptide is a single Bubble Tea program fed by one sampling goroutine.
 
 ```mermaid
 flowchart LR
@@ -546,7 +546,7 @@ Known platform limits:
 
 ## Performance
 
-flow is designed to be cheap to leave running:
+riptide is designed to be cheap to leave running:
 
 - Sampling is a handful of counter reads per refresh tick (100ms by
   default). Display smoothing and cumulative accounting do no
@@ -568,15 +568,15 @@ on your own hardware.
 ## Privacy and security
 
 - **No telemetry.** The code contains no analytics, crash reporting, or
-  update checks. The only outbound connections flow ever makes are: the
+  update checks. The only outbound connections riptide ever makes are: the
   optional latency probe (a TCP connect to port 443 of a target you
   configured, off by default) and your browser, when you press `g`, `u`,
   `x`, or `$` inside the TUI.
 - **Local files only.** `config.toml`, `stats.json` (daily totals), and any
   custom themes in your config directory. Nothing else is written, except
   snapshots when you press `s`.
-- **Permissions.** flow itself needs none. Process names and port owners
-  are best-effort reads the OS may refuse without elevation; flow reports
+- **Permissions.** riptide itself needs none. Process names and port owners
+  are best-effort reads the OS may refuse without elevation; riptide reports
   that instead of guessing.
 - **Config safety.** Config and stats files are written atomically
   (temporary file plus rename), config values are validated and clamped
@@ -593,21 +593,21 @@ longer versions with diagnostic commands.
 | Rates stuck at `0 B/s` | Wrong interface in `auto` (pin one with `--interface`), paused with `p`, or the first sample has no baseline yet (wait one tick). |
 | `ping timeout` / `measuring` forever | Probes are off by default (enable with `--ping host` or `[latency] enabled = true`), or the target's port 443 is unreachable from your network. |
 | Processes show `?`, ports lack names | OS permission limits. Try elevated privileges; the ports overlay notes hidden information. |
-| No colors | `NO_COLOR` is set, `--no-color` was passed, or `TERM=dumb`. flow also keys off `COLORTERM` and `TERM` containing `256color`. |
-| Text renders as blocks or `?` glyphs | Your terminal font lacks braille. Set `glyphs = "blocks"` or `"ascii"` in `[ui]`, or `FLOW_GLYPHS=ascii`. |
-| `flow: config: ...` warnings on stderr | Unknown or out-of-range keys were clamped to defaults. The message names the offending key; fix or remove it. |
-| Custom theme missing from the picker | flow re-reads the themes directory each time the picker opens. Check the file has a `name` (no control characters) and valid `#rrggbb` stops. |
-| `flow: template error: ...` (exit 2) | Bad `--format` template. It is compiled before sampling; fix the syntax or function name. |
-| Daily totals look wrong after a crash | Totals save on quit and on theme/settings changes. `flow --reset-history` clears them. |
+| No colors | `NO_COLOR` is set, `--no-color` was passed, or `TERM=dumb`. riptide also keys off `COLORTERM` and `TERM` containing `256color`. |
+| Text renders as blocks or `?` glyphs | Your terminal font lacks braille. Set `glyphs = "blocks"` or `"ascii"` in `[ui]`, or `RIPTIDE_GLYPHS=ascii`. |
+| `riptide: config: ...` warnings on stderr | Unknown or out-of-range keys were clamped to defaults. The message names the offending key; fix or remove it. |
+| Custom theme missing from the picker | riptide re-reads the themes directory each time the picker opens. Check the file has a `name` (no control characters) and valid `#rrggbb` stops. |
+| `riptide: template error: ...` (exit 2) | Bad `--format` template. It is compiled before sampling; fix the syntax or function name. |
+| Daily totals look wrong after a crash | Totals save on quit and on theme/settings changes. `riptide --reset-history` clears them. |
 
 ## Development and contributing
 
 Requires Go 1.26 or later.
 
 ```sh
-git clone https://github.com/programmersd21/flow.git
-cd flow
-make build        # ./bin/flow
+git clone https://github.com/PR0M4XIMUS/riptide.git
+cd riptide
+make build        # ./bin/riptide
 make check        # the full quality gate: fmt check, vet, lint, tests, race, build
 make smoke        # build plus CLI behavior checks
 make cross        # all six release targets, CGO-free
@@ -629,12 +629,12 @@ release notes in [docs/releasing.md](docs/releasing.md).
 
 ## Releases and project information
 
-- Latest release: <https://github.com/programmersd21/flow/releases/latest>
+- Latest release: <https://github.com/PR0M4XIMUS/riptide/releases/latest>
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
-- Issues: <https://github.com/programmersd21/flow/issues>
-- Discussions: <https://github.com/programmersd21/flow/discussions>
+- Issues: <https://github.com/PR0M4XIMUS/riptide/issues>
+- Discussions: <https://github.com/PR0M4XIMUS/riptide/discussions>
 
-flow is built on a small set of dependencies: Bubble Tea, Bubbles, and
+riptide is built on a small set of dependencies: Bubble Tea, Bubbles, and
 Lip Gloss (Charm), gopsutil (system and process metrics), and BurntSushi/toml.
 Everything else is the Go standard library.
 
@@ -643,7 +643,7 @@ The big-digit font in the hero view is adapted from
 
 ## Support
 
-flow is free and open source. If it earns a place in your monitoring setup,
+riptide is free and open source. If it earns a place in your monitoring setup,
 sponsoring development is appreciated but entirely optional:
 <https://github.com/sponsors/programmersd21>
 

@@ -10,7 +10,7 @@ import (
 
 func TestSaveLoad(t *testing.T) {
 	dir := t.TempDir()
-	t.Setenv("FLOW_DATA", filepath.Dir(dir))
+	t.Setenv("RIPTIDE_DATA", filepath.Dir(dir))
 
 	tracker := NewTracker()
 	tracker.TodayDown = 12345
@@ -35,7 +35,7 @@ func TestSaveLoad(t *testing.T) {
 
 func TestLoadMissing(t *testing.T) {
 
-	t.Setenv("FLOW_DATA", t.TempDir())
+	t.Setenv("RIPTIDE_DATA", t.TempDir())
 
 	tracker := NewTracker()
 	if err := tracker.Load(); err == nil {
@@ -45,12 +45,12 @@ func TestLoadMissing(t *testing.T) {
 
 func TestStatsPathHonoursFlowData(t *testing.T) {
 	dir := t.TempDir()
-	t.Setenv("FLOW_DATA", dir)
+	t.Setenv("RIPTIDE_DATA", dir)
 	got, err := statsPath()
 	if err != nil {
 		t.Fatalf("statsPath: %v", err)
 	}
-	want := filepath.Join(dir, "flow", "stats.json")
+	want := filepath.Join(dir, "riptide", "stats.json")
 	if got != want {
 		t.Errorf("statsPath = %q, want %q", got, want)
 	}
@@ -58,15 +58,15 @@ func TestStatsPathHonoursFlowData(t *testing.T) {
 
 func TestSaveLoadRoundTripUsesFlowData(t *testing.T) {
 	dir := t.TempDir()
-	t.Setenv("FLOW_DATA", dir)
+	t.Setenv("RIPTIDE_DATA", dir)
 
 	tr := NewTracker()
 	tr.TodayDown, tr.TodayUp = 111, 222
 	if err := tr.Save(); err != nil {
 		t.Fatalf("Save: %v", err)
 	}
-	if _, err := os.Stat(filepath.Join(dir, "flow", "stats.json")); err != nil {
-		t.Errorf("stats file not written under FLOW_DATA: %v", err)
+	if _, err := os.Stat(filepath.Join(dir, "riptide", "stats.json")); err != nil {
+		t.Errorf("stats file not written under RIPTIDE_DATA: %v", err)
 	}
 
 	loaded := NewTracker()
@@ -80,18 +80,18 @@ func TestSaveLoadRoundTripUsesFlowData(t *testing.T) {
 	if err := Reset(); err != nil {
 		t.Fatalf("Reset: %v", err)
 	}
-	if _, err := os.Stat(filepath.Join(dir, "flow", "stats.json")); !os.IsNotExist(err) {
+	if _, err := os.Stat(filepath.Join(dir, "riptide", "stats.json")); !os.IsNotExist(err) {
 		t.Error("Reset did not remove the stats file")
 	}
 }
 
 func TestSaveIsAtomicAndLoadDoesNotCreateStorage(t *testing.T) {
 	dir := t.TempDir()
-	t.Setenv("FLOW_DATA", dir)
+	t.Setenv("RIPTIDE_DATA", dir)
 
 	tr := NewTracker()
 	_ = tr.Load()
-	if _, err := os.Stat(filepath.Join(dir, "flow")); !os.IsNotExist(err) {
+	if _, err := os.Stat(filepath.Join(dir, "riptide")); !os.IsNotExist(err) {
 		t.Error("Load created the storage directory")
 	}
 
@@ -99,18 +99,18 @@ func TestSaveIsAtomicAndLoadDoesNotCreateStorage(t *testing.T) {
 	if err := tr.Save(); err != nil {
 		t.Fatalf("Save: %v", err)
 	}
-	if _, err := os.Stat(filepath.Join(dir, "flow", "stats.json.tmp")); !os.IsNotExist(err) {
+	if _, err := os.Stat(filepath.Join(dir, "riptide", "stats.json.tmp")); !os.IsNotExist(err) {
 		t.Error("Save left a .tmp file behind")
 	}
 }
 
 func TestLoadStaleDayResetsTotals(t *testing.T) {
 	dir := t.TempDir()
-	t.Setenv("FLOW_DATA", dir)
-	if err := os.MkdirAll(filepath.Join(dir, "flow"), 0o700); err != nil {
+	t.Setenv("RIPTIDE_DATA", dir)
+	if err := os.MkdirAll(filepath.Join(dir, "riptide"), 0o700); err != nil {
 		t.Fatalf("mkdir: %v", err)
 	}
-	path := filepath.Join(dir, "flow", "stats.json")
+	path := filepath.Join(dir, "riptide", "stats.json")
 	content := `{"today_down":123456,"today_up":654321,"year":2000,"month":1,"day":1}`
 	if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
 		t.Fatalf("write stats: %v", err)
@@ -132,7 +132,7 @@ func TestLoadStaleDayResetsTotals(t *testing.T) {
 
 func TestSaveLoadPerInterfaceTotals(t *testing.T) {
 	dir := t.TempDir()
-	t.Setenv("FLOW_DATA", dir)
+	t.Setenv("RIPTIDE_DATA", dir)
 
 	tr := NewTracker()
 	tr.RecordBytesFor("wlan0", 0, 0, 1000, 2000)
@@ -140,7 +140,7 @@ func TestSaveLoadPerInterfaceTotals(t *testing.T) {
 	if err := tr.Save(); err != nil {
 		t.Fatalf("Save: %v", err)
 	}
-	raw, err := os.ReadFile(filepath.Join(dir, "flow", "stats.json"))
+	raw, err := os.ReadFile(filepath.Join(dir, "riptide", "stats.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -165,15 +165,15 @@ func TestSaveLoadPerInterfaceTotals(t *testing.T) {
 
 func TestLoadLegacyV100FilePreservesTotals(t *testing.T) {
 	dir := t.TempDir()
-	t.Setenv("FLOW_DATA", dir)
-	if err := os.MkdirAll(filepath.Join(dir, "flow"), 0o700); err != nil {
+	t.Setenv("RIPTIDE_DATA", dir)
+	if err := os.MkdirAll(filepath.Join(dir, "riptide"), 0o700); err != nil {
 		t.Fatal(err)
 	}
 	now := NewTracker()
 	body := `{"today_down":12345,"today_up":6789,"year":` +
 		strconv.Itoa(now.Year) + `,"month":` + strconv.Itoa(int(now.Month)) +
 		`,"day":` + strconv.Itoa(now.Day) + `}`
-	if err := os.WriteFile(filepath.Join(dir, "flow", "stats.json"), []byte(body), 0o600); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "riptide", "stats.json"), []byte(body), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	loaded := NewTracker()

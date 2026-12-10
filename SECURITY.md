@@ -21,7 +21,7 @@ technical details, and a private contact channel will be arranged.
 
 Include in your report:
 
-- the affected version (`flow --version`) and platform,
+- the affected version (`riptide --version`) and platform,
 - a description of the issue and its impact,
 - reproduction steps or proof-of-concept code, if you have them.
 
@@ -31,10 +31,10 @@ release notes unless they prefer to remain anonymous.
 
 ## Scope notes
 
-flow reads OS network counters, enumerates your own processes and sockets
+riptide reads OS network counters, enumerates your own processes and sockets
 (best-effort, subject to OS permissions), and can optionally dial one
 TCP connect to a latency target you configured. It stores a config file,
 daily totals, and any custom themes locally. Reports about those behaviors
 working as documented on your own machine are not vulnerabilities;
 unexpected crashes, unsafe file handling, or ways for one local user to
-affect another user's flow data are.
+affect another user's riptide data are.

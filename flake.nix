@@ -1,5 +1,5 @@
 {
-  description = "flow - real-time network bandwidth monitor for the terminal";
+  description = "riptide - real-time network bandwidth monitor for the terminal";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -23,15 +23,15 @@
           pkgs = nixpkgs.legacyPackages.${system};
         in
         {
-          flow = pkgs.callPackage ./package.nix { };
-          default = self.packages.${system}.flow;
+          riptide = pkgs.callPackage ./package.nix { };
+          default = self.packages.${system}.riptide;
         }
       );
 
       apps = forAllSystems (system: {
         default = {
           type = "app";
-          program = "${self.packages.${system}.flow}/bin/flow";
+          program = "${self.packages.${system}.riptide}/bin/riptide";
         };
       });
 

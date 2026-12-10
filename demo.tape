@@ -1,9 +1,9 @@
-# flow demo for VHS: `make demo` (needs vhs and ttyd on PATH).
+# riptide demo for VHS: `make demo` (needs vhs and ttyd on PATH).
 #
 # A tour of the whole app, eye candy first: hero view while the waveform
 # builds, then every view, overlay, and the CLI one-shots. Config and stats
 # are redirected to /tmp inside a Hide block, so the recording shows only
-# plain `./bin/flow` and never touches a real config file.
+# plain `./bin/riptide` and never touches a real config file.
 Output assets/demo.gif
 
 Set Shell "bash"
@@ -24,12 +24,12 @@ Set TypingSpeed 40ms
 Set Theme "OneHalfDark"
 
 Hide
-Type "export FLOW_CONFIG=/tmp/flow-demo.toml FLOW_DATA=/tmp/flow-demo-data; clear"
+Type "export RIPTIDE_CONFIG=/tmp/riptide-demo.toml RIPTIDE_DATA=/tmp/riptide-demo-data; clear"
 Enter
 Sleep 1s
 Show
 
-Type "./bin/flow"
+Type "./bin/riptide"
 Enter
 Sleep 7s
 
@@ -116,15 +116,15 @@ Sleep 2s
 # back to the shell: the one-shot CLI modes
 Type "q"
 Sleep 1s
-Type "./bin/flow --once"
+Type "./bin/riptide --once"
 Enter
 Sleep 1.5s
-Type "./bin/flow --once --json"
+Type "./bin/riptide --once --json"
 Enter
 Sleep 2s
-Type "./bin/flow --tiny"
+Type "./bin/riptide --tiny"
 Enter
 Sleep 1.5s
-Type "./bin/flow --format 'down {{.Down}} up {{.Up}}'"
+Type "./bin/riptide --format 'down {{.Down}} up {{.Up}}'"
 Enter
 Sleep 2s

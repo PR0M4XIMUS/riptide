@@ -1,5 +1,5 @@
 # .goreleaser.yml
-# Cross-compile config for flow.
+# Cross-compile config for riptide.
 # Version is injected from the git tag created by release.yml.
 # Changelog section is disabled — CHANGELOG.md is maintained by hand.
 
@@ -10,9 +10,9 @@ before:
     - go mod tidy -diff
 
 builds:
-  - id: flow
-    main: ./cmd/flow
-    binary: flow
+  - id: riptide
+    main: ./cmd/riptide
+    binary: riptide
     env:
       - CGO_ENABLED=0
     ldflags:
@@ -26,7 +26,7 @@ builds:
       - arm64
 
 archives:
-  - id: flow
+  - id: riptide
     formats: ["tar.gz"]
     name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
     format_overrides:
@@ -46,15 +46,15 @@ changelog:
 release:
   github:
     owner: programmersd21
-    name: flow
+    name: riptide
   draft: false
   prerelease: auto
-  name_template: 'flow {{.Version}}'
+  name_template: 'riptide {{.Version}}'
   header: |
     **see ur network breathe!**
 
 # Formula publishing is intentionally kept for Linuxbrew and macOS:
-# `brew install programmersd21/flow/flow` is the documented path and is
+# `brew install PR0M4XIMUS/riptide/riptide` is the documented path and is
 # verified at v0.4.3. GoReleaser marks `brews` as soft-deprecated in favor of
 # `homebrew_casks`; moving to Casks requires restructuring the tap (Casks/
 # plus tap_migrations.json) and would change the install command, so it is a
@@ -62,10 +62,10 @@ release:
 brews:
   - repository:
       owner: programmersd21
-      name: homebrew-flow
+      name: homebrew-riptide
       token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
     directory: Formula
-    homepage: "https://github.com/programmersd21/flow"
+    homepage: "https://github.com/PR0M4XIMUS/riptide"
     description: "Real-time network bandwidth monitor for the terminal"
     license: "MIT"
     commit_author:
@@ -73,6 +73,6 @@ brews:
       email: github-actions[bot]@users.noreply.github.com
     commit_msg_template: "brew formula update for {{ .ProjectName }} v{{ .Version }}"
     install: |
-      bin.install "flow"
+      bin.install "riptide"
     test: |
-      assert_match "flow", shell_output("#{bin}/flow --version")
+      assert_match "riptide", shell_output("#{bin}/riptide --version")

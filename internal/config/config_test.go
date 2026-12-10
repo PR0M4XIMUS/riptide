@@ -17,7 +17,7 @@ func loadFrom(t *testing.T, body string) Config {
 	if err := os.WriteFile(p, []byte(body), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	t.Setenv("FLOW_CONFIG", p)
+	t.Setenv("RIPTIDE_CONFIG", p)
 	cfg, err := Load()
 	if err != nil {
 		t.Fatalf("Load: %v", err)
@@ -257,7 +257,7 @@ func TestRefreshClamped(t *testing.T) {
 func TestSaveRoundTripIsAtomicAndParsable(t *testing.T) {
 	dir := t.TempDir()
 	p := filepath.Join(dir, "config.toml")
-	t.Setenv("FLOW_CONFIG", p)
+	t.Setenv("RIPTIDE_CONFIG", p)
 
 	cfg := Defaults()
 	cfg.Theme = "gruvbox"
@@ -304,7 +304,7 @@ func TestRenderedFileContainsEverySection(t *testing.T) {
 func TestSaveKeepsLegacyHistoryKey(t *testing.T) {
 	dir := t.TempDir()
 	p := filepath.Join(dir, "config.toml")
-	t.Setenv("FLOW_CONFIG", p)
+	t.Setenv("RIPTIDE_CONFIG", p)
 
 	cfg := Defaults()
 	cfg.History = 120
@@ -445,7 +445,7 @@ func TestSaveRefusedAfterParseFailure(t *testing.T) {
 	if err := os.WriteFile(p, []byte(body), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	t.Setenv("FLOW_CONFIG", p)
+	t.Setenv("RIPTIDE_CONFIG", p)
 	cfg, err := Load()
 	if err == nil {
 		t.Fatal("expected a parse error")

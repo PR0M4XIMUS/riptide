@@ -6,7 +6,7 @@ import (
 	"math"
 
 	"charm.land/lipgloss/v2"
-	"github.com/programmersd21/flow/internal/animate"
+	"github.com/PR0M4XIMUS/riptide/internal/animate"
 )
 
 type Theme struct {
@@ -822,8 +822,8 @@ func SetTheme(name string) {
 
 func ListThemes() []ThemeInfo {
 	builtin := []ThemeInfo{
-		{Name: "atelier", Group: "Flow", Description: "sea-glass sage download, vivid cyan upload"},
-		{Name: "linear", Group: "Flow", Description: "indigo and mint with crisp gradients"},
+		{Name: "atelier", Group: "Riptide", Description: "sea-glass sage download, vivid cyan upload"},
+		{Name: "linear", Group: "Riptide", Description: "indigo and mint with crisp gradients"},
 		{Name: "nord", Group: "Cool", Description: "polar frost blues and quiet contrast"},
 		{Name: "dracula", Group: "Cool", Description: "gothic lavender and vibrant green"},
 		{Name: "catppuccin", Group: "Cool", Description: "soft pastel mauve, blue, and teal"},

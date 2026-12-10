@@ -11,10 +11,10 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
-	"github.com/programmersd21/flow/internal/collector"
-	"github.com/programmersd21/flow/internal/config"
-	"github.com/programmersd21/flow/internal/processes"
-	"github.com/programmersd21/flow/internal/sampler"
+	"github.com/PR0M4XIMUS/riptide/internal/collector"
+	"github.com/PR0M4XIMUS/riptide/internal/config"
+	"github.com/PR0M4XIMUS/riptide/internal/processes"
+	"github.com/PR0M4XIMUS/riptide/internal/sampler"
 )
 
 func TestFormatBpsExt(t *testing.T) {
@@ -640,7 +640,7 @@ func TestSettingsModalWidthStableAcrossToggles(t *testing.T) {
 
 func TestSettingsMenuTogglesAndPersists(t *testing.T) {
 	dir := t.TempDir()
-	t.Setenv("FLOW_CONFIG", filepath.Join(dir, "config.toml"))
+	t.Setenv("RIPTIDE_CONFIG", filepath.Join(dir, "config.toml"))
 
 	cfg, err := config.Load()
 	if err != nil {
@@ -677,7 +677,7 @@ func TestSettingsMenuTogglesAndPersists(t *testing.T) {
 
 func TestSettingsMenuTogglesWithSpacebar(t *testing.T) {
 	dir := t.TempDir()
-	t.Setenv("FLOW_CONFIG", filepath.Join(dir, "config.toml"))
+	t.Setenv("RIPTIDE_CONFIG", filepath.Join(dir, "config.toml"))
 	cfg, err := config.Load()
 	if err != nil {
 		t.Fatalf("load config: %v", err)

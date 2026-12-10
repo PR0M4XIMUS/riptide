@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/programmersd21/flow/internal/collector"
-	"github.com/programmersd21/flow/internal/format"
-	"github.com/programmersd21/flow/internal/sampler"
+	"github.com/PR0M4XIMUS/riptide/internal/collector"
+	"github.com/PR0M4XIMUS/riptide/internal/format"
+	"github.com/PR0M4XIMUS/riptide/internal/sampler"
 )
 
 func TestPadToWidthCountsTerminalCells(t *testing.T) {

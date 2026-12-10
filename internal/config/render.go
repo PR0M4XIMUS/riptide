@@ -51,8 +51,8 @@ func render(c Config) string {
 		fmt.Fprintf(&b, format+"\n", args...)
 	}
 
-	b.WriteString(`# flow configuration
-# https://github.com/programmersd21/flow
+	b.WriteString(`# riptide configuration
+# https://github.com/PR0M4XIMUS/riptide
 #
 # Every key below is optional. Values you delete fall back to the default shown.
 # Unknown keys produce a warning on stderr, never a crash.

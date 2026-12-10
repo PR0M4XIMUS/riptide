@@ -34,7 +34,7 @@ func themesDir() (string, error) {
 		}
 		base = filepath.Join(home, ".config")
 	}
-	dir := filepath.Join(base, "flow", "themes")
+	dir := filepath.Join(base, "riptide", "themes")
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return "", err
 	}

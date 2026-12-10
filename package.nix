@@ -1,22 +1,22 @@
 { lib, buildGoModule }:
 
 buildGoModule rec {
-  pname = "flow";
+  pname = "riptide";
   version = "1.2.0";
 
   src = ./.;
 
-  # Recompute after any dependency change: run `nix build .#flow` and copy
+  # Recompute after any dependency change: run `nix build .#riptide` and copy
   # the hash from the mismatch error (CI prints it the same way).
   vendorHash = "sha256-jkLNNASxhZ92B/4fd1VmMvmaM3lSgTdNdGiMjdeOKXQ=";
 
-  subPackages = [ "cmd/flow" ];
+  subPackages = [ "cmd/riptide" ];
 
   # Run the unit suite in the sandbox; only the CLI tests that need a real
-  # network interface are skipped (see skipNetworkTest in cmd/flow/cli_test.go).
+  # network interface are skipped (see skipNetworkTest in cmd/riptide/cli_test.go).
   doCheck = true;
   checkPhase = ''
-    FLOW_SKIP_NETWORK_TESTS=1 go test ./...
+    RIPTIDE_SKIP_NETWORK_TESTS=1 go test ./...
   '';
 
   ldflags = [
@@ -27,9 +27,9 @@ buildGoModule rec {
 
   meta = {
     description = "Real-time network bandwidth monitor for the terminal";
-    homepage = "https://github.com/programmersd21/flow";
+    homepage = "https://github.com/PR0M4XIMUS/riptide";
     license = lib.licenses.mit;
-    mainProgram = "flow";
+    mainProgram = "riptide";
     platforms = lib.platforms.unix;
   };
 }
